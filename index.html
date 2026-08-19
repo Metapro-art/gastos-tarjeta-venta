@@ -1166,6 +1166,18 @@
     font-size:14px; width:100%;
   }
   .pay-form input:focus{ outline:none; border-color:var(--emerald); box-shadow:0 0 0 3px rgba(95,197,155,.14); }
+  .pay-form select{
+    background:var(--ink); border:1px solid var(--line); border-radius:10px;
+    padding:11px 13px; color:var(--text); font-family:'Hanken Grotesk',sans-serif;
+    font-size:14px; width:100%; cursor:pointer;
+  }
+  .pay-form select:focus{ outline:none; border-color:var(--emerald); box-shadow:0 0 0 3px rgba(95,197,155,.14); }
+  .pay-form .field{ position:relative; }
+  .pay-form .conv-hint{
+    position:absolute; left:0; top:100%; margin-top:5px;
+    font-size:12px; color:var(--text-dim); white-space:nowrap;
+  }
+  .pay-form{ margin-bottom:26px; }
   .pay-form button{
     background:linear-gradient(180deg, var(--emerald), #4daf88); color:#04140c;
     border:none; border-radius:10px; padding:12px 22px; font-weight:700; cursor:pointer;
@@ -1193,6 +1205,16 @@
   @media (max-width:480px){
     .pay-form .field{ flex:1 1 100%; }
     .pay-form button{ flex:1 1 100%; }
+    .pay-form .conv-hint{ position:static; margin-top:6px; white-space:normal; }
+    .pay-form{ margin-bottom:0; }
+  }
+  @media (max-width:860px){
+    .pay-form button{ flex:1 1 100%; }
+  }
+  @media (max-width:653px){
+    .pay-form .field{ flex:1 1 100%; }
+    .pay-form .conv-hint{ position:static; margin-top:6px; white-space:normal; }
+    .pay-form{ margin-bottom:0; }
   }
 </style>
 </head>
@@ -1561,9 +1583,17 @@
           <label for="ccPagoDesc">Descripción <span style="color:var(--text-faint);font-weight:400">(opcional)</span></label>
           <input type="text" id="ccPagoDesc" placeholder="ej: Abono mensual, pago total…" maxlength="40" />
         </div>
+        <div class="field" style="flex:0 0 118px">
+          <label for="ccPagoMoneda">Moneda</label>
+          <select id="ccPagoMoneda">
+            <option value="COP">COP</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
         <div class="field">
-          <label for="ccPagoMonto">Monto del pago (COP)</label>
+          <label for="ccPagoMonto" id="ccPagoMontoLabel">Monto del pago (COP)</label>
           <input type="number" id="ccPagoMonto" placeholder="ej: 500.000" step="1" min="0" />
+          <div class="conv-hint" id="ccPagoConv"></div>
         </div>
         <div class="field" style="flex:0 0 auto">
           <label for="ccPagoFecha">Fecha</label>
@@ -1745,8 +1775,16 @@
         <input type="text" id="recurDesc" placeholder="Ej: Gimnasio, Netflix, Celular…" maxlength="40" />
       </div>
       <div class="rf-field">
-        <label for="recurCop">Valor mensual (COP)</label>
+        <label for="recurMoneda">Moneda</label>
+        <select id="recurMoneda">
+          <option value="COP">Pesos (COP)</option>
+          <option value="USD">Dolares (USD)</option>
+        </select>
+      </div>
+      <div class="rf-field">
+        <label for="recurCop" id="recurValorLabel">Valor mensual (COP)</label>
         <input type="number" id="recurCop" placeholder="Ej: 80.000" step="1" min="0" />
+        <div id="recurConv" style="font-size:12px;color:var(--text-dim);margin-top:6px;min-height:15px"></div>
       </div>
       <div class="rf-field">
         <label for="recurCat">Categoría</label>
@@ -2163,11 +2201,15 @@
     cont.innerHTML = recurrentes.map(r=>{
       const c = catById(r.cat);
       const pagoTxt = r.pago==='credito'?'Crédito':r.pago==='debito'?'Débito':r.pago==='transferencia'?'Transferencia':'Efectivo';
+      const esUsdRec = (r.moneda === 'USD');
+      const tHoyRec  = trm.value || 0;
+      const montoTxt = esUsdRec ? fmtUSD.format(r.usd || 0) : fmtCOP.format(r.cop);
+      const convTxt  = (esUsdRec && tHoyRec) ? ' \u00b7 \u2248 ' + fmtCOP.format(Math.round((r.usd || 0) * tHoyRec)) : '';
       return `
         <div class="recur-item">
           <div class="ri-info">
-            <div class="ri-desc">${escapeHtml(r.desc)} <span class="ri-amt">${fmtCOP.format(r.cop)}</span></div>
-            <div class="ri-meta">${escapeHtml(catLabel(c))}${r.subcat ? ' › '+escapeHtml(r.subcat) : ''} · ${pagoTxt}</div>
+            <div class="ri-desc">${escapeHtml(r.desc)} <span class="ri-amt">${montoTxt}</span></div>
+            <div class="ri-meta">${escapeHtml(catLabel(c))}${r.subcat ? ' › '+escapeHtml(r.subcat) : ''} · ${pagoTxt}${convTxt}</div>
           </div>
           <div class="ri-actions">
             <button class="ri-add" data-recadd="${r.id}">Agregar</button>
@@ -2193,9 +2235,11 @@
     if(!r) return;
     const t = trm.value || 0;
     const fecha = todayISO();
+    const esUsdRec = (r.moneda === 'USD');
+    const copHoy = (esUsdRec && t) ? Math.round((r.usd || 0) * t) : r.cop;
     const datos = {
       desc: r.desc, cat: r.cat, subcat: r.subcat || "",
-      usd: (t ? r.cop / t : 0), cop: r.cop, t: t,
+      usd: (esUsdRec ? (r.usd || 0) : (t ? r.cop / t : 0)), cop: copHoy, t: t,
       pago: r.pago, markup: 0, fecha,
       vinculaTarjeta: (r.pago === 'credito' && r.cat !== 'abono'),
       esAbono: (r.cat === 'abono'),
@@ -2235,6 +2279,25 @@
         subs.map(s => '<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join('');
       if(selected) sub.value = selected;
     }
+    function recurUpdateConv(){
+      const el = document.getElementById('recurConv');
+      const esUsd = document.getElementById('recurMoneda').value === 'USD';
+      const v = parseFloat(document.getElementById('recurCop').value);
+      const t = trm.value || 0;
+      if(!esUsd || isNaN(v) || v <= 0 || !t){ el.textContent = ''; return; }
+      el.textContent = '\u2248 ' + fmtCOP.format(Math.round(v * t)) + ' con la TRM de hoy';
+    }
+    function recurSyncMoneda(){
+      const esUsd = document.getElementById('recurMoneda').value === 'USD';
+      const inp = document.getElementById('recurCop');
+      document.getElementById('recurValorLabel').textContent = esUsd ? 'Valor mensual (USD)' : 'Valor mensual (COP)';
+      inp.placeholder = esUsd ? 'Ej: 9.99' : 'Ej: 80.000';
+      inp.step = esUsd ? '0.01' : '1';
+      recurUpdateConv();
+    }
+    document.getElementById('recurMoneda').addEventListener('change', recurSyncMoneda);
+    document.getElementById('recurCop').addEventListener('input', recurUpdateConv);
+
     let editId = null; // null = creando uno nuevo; con id = editando ese gasto fijo
     // Abre el modal. Sin id => crear. Con id => editar ese gasto fijo.
     const open = (id)=>{
@@ -2250,7 +2313,9 @@
         : "Crea una plantilla para un pago que se repite cada mes. Luego lo agregas a tus gastos con un toque.";
       document.getElementById('recurSave').textContent = r ? "Guardar cambios" : "Guardar gasto fijo";
       document.getElementById('recurDesc').value = r ? r.desc : "";
-      document.getElementById('recurCop').value = r ? r.cop : "";
+      document.getElementById('recurMoneda').value = (r && r.moneda === 'USD') ? 'USD' : 'COP';
+      document.getElementById('recurCop').value = r ? ((r.moneda === 'USD') ? (r.usd || "") : r.cop) : "";
+      recurSyncMoneda();
       if(r && Array.from(sel.options).some(o=> o.value === r.cat)) sel.value = r.cat;
       document.getElementById('recurPago').value = r ? r.pago : "debito";
       fillRecurSubcat(r ? (r.subcat || "") : ""); // resetea/oculta subcategoría según la categoría
@@ -2267,7 +2332,12 @@
     modal.addEventListener('click', (e)=>{ if(e.target === modal) close(); });
     document.getElementById('recurSave').addEventListener('click', ()=>{
       const desc = document.getElementById('recurDesc').value.trim();
-      const cop = parseFloat(document.getElementById('recurCop').value);
+      const moneda = (document.getElementById('recurMoneda').value === 'USD') ? 'USD' : 'COP';
+      const valorRec = parseFloat(document.getElementById('recurCop').value);
+      const tRec = trm.value || 0;
+      if(moneda === 'USD' && valorRec > 0 && !tRec){ alert("No hay TRM disponible para convertir d\u00f3lares. Usa \u201ceditar\u201d en la tarjeta de la TRM, arriba."); return; }
+      const usd = (moneda === 'USD') ? valorRec : 0;
+      const cop = (moneda === 'USD') ? Math.round(valorRec * tRec) : valorRec;
       const cat = document.getElementById('recurCat').value;
       const subEl = document.getElementById('recurSubcat');
       const subcat = (document.getElementById('recurSubField').style.display !== 'none') ? subEl.value : "";
@@ -2278,11 +2348,12 @@
       if(editando){
         // Editar: se conserva el mismo id, solo cambian los datos de la plantilla
         editando.desc = desc; editando.cop = cop; editando.cat = cat; editando.subcat = subcat; editando.pago = pago;
+        editando.moneda = moneda; editando.usd = usd;
         persistRecur(); renderRecurrentes();
         close();
         showToast("✏️ Gasto fijo “" + desc + "” actualizado");
       } else {
-        recurrentes.push({ id: "rec_"+Date.now()+"_"+Math.random().toString(36).slice(2,6), desc, cop, cat, subcat, pago });
+        recurrentes.push({ id: "rec_"+Date.now()+"_"+Math.random().toString(36).slice(2,6), desc, cop, cat, subcat, pago, moneda, usd });
         persistRecur(); renderRecurrentes();
         close();
         showToast("✅ Gasto fijo “" + desc + "” creado");
@@ -3650,6 +3721,25 @@
   ccPagoFecha.value = todayISO();
 
   const ccPagoDesc = document.getElementById('ccPagoDesc');
+  const ccPagoMoneda = document.getElementById('ccPagoMoneda');
+  const ccPagoConv = document.getElementById('ccPagoConv');
+  const ccPagoMontoLabel = document.getElementById('ccPagoMontoLabel');
+  function ccPagoUpdateConv(){
+    const esUsd = ccPagoMoneda.value === 'USD';
+    const v = parseFloat(ccPagoMonto.value);
+    const t = trm.value || 0;
+    if(!esUsd || isNaN(v) || v <= 0 || !t){ ccPagoConv.textContent = ''; return; }
+    ccPagoConv.textContent = '\u2248 ' + fmtCOP.format(Math.round(v * t)) + ' con la TRM de hoy';
+  }
+  function ccPagoSyncMoneda(){
+    const esUsd = ccPagoMoneda.value === 'USD';
+    ccPagoMontoLabel.textContent = esUsd ? 'Monto del pago (USD)' : 'Monto del pago (COP)';
+    ccPagoMonto.placeholder = esUsd ? 'ej: 120.00' : 'ej: 500.000';
+    ccPagoMonto.step = esUsd ? '0.01' : '1';
+    ccPagoUpdateConv();
+  }
+  ccPagoMoneda.addEventListener('change', ccPagoSyncMoneda);
+  ccPagoMonto.addEventListener('input', ccPagoUpdateConv);
   const ccPagoAddBtn = document.getElementById('ccPagoAdd');
   const ccPagoEditBanner = document.getElementById('ccPagoEditBanner');
   let ccPagoEditingId = null; // null = registrando uno nuevo; con id = editando ese pago
@@ -3659,7 +3749,9 @@
     if(!p) return;
     ccPagoEditingId = id;
     ccPagoDesc.value = (p.desc && p.desc !== "Abono tarjeta de crédito") ? p.desc : "";
-    ccPagoMonto.value = Math.round(p.monto);
+    ccPagoMoneda.value = (p.moneda === 'USD') ? 'USD' : 'COP';
+    ccPagoMonto.value = (p.moneda === 'USD') ? (p.usd || "") : Math.round(p.monto);
+    ccPagoSyncMoneda();
     ccPagoFecha.value = /^\d{4}-\d{2}-\d{2}$/.test(p.fecha) ? p.fecha : todayISO();
     ccPagoAddBtn.textContent = 'Guardar cambios';
     ccPagoEditBanner.style.display = '';
@@ -3675,14 +3767,21 @@
     ccPagoFinishEdit();
     ccPagoMonto.value = ""; ccPagoDesc.value = "";
     ccPagoFecha.value = todayISO();
+    ccPagoMoneda.value = 'COP'; ccPagoSyncMoneda();
   }
   document.getElementById('ccPagoCancel').addEventListener('click', ccPagoCancelEdit);
 
   function ccAddPago(){
-    const monto = parseFloat(ccPagoMonto.value);
-    if(isNaN(monto) || monto <= 0){ ccPagoMonto.focus(); return; }
+    const valorIn = parseFloat(ccPagoMonto.value);
+    if(isNaN(valorIn) || valorIn <= 0){ ccPagoMonto.focus(); return; }
     const fecha = ccPagoFecha.value || todayISO();
     const t = trm.value || 0;
+    const monedaPago = (ccPagoMoneda.value === 'USD') ? 'USD' : 'COP';
+    const pEdit = ccPagoEditingId ? ccPagos.find(x => x.id === ccPagoEditingId) : null;
+    const tPago = (pEdit && pEdit.trm) ? pEdit.trm : t;
+    if(monedaPago === 'USD' && !tPago){ alert("No hay TRM disponible para convertir d\u00f3lares. Usa \u201ceditar\u201d en la tarjeta de la TRM, arriba."); return; }
+    const monto = (monedaPago === 'USD') ? Math.round(valorIn * tPago) : valorIn;
+    const usdPago = (monedaPago === 'USD') ? valorIn : (t ? monto / t : 0);
     const desc = (ccPagoDesc.value.trim()) || "Abono tarjeta de crédito";
     // ----- Modo edición: actualiza el pago y su abono vinculado -----
     if(ccPagoEditingId){
@@ -3690,6 +3789,7 @@
       let tocoGastos = false;
       if(p){
         p.monto = monto; p.fecha = fecha; p.desc = desc;
+        p.moneda = monedaPago; p.usd = usdPago; p.trm = tPago;
         // El mismo pago vive también como abono en "Gastos del mes": hay que actualizarlo allá
         const g = p.linkId ? rows.find(x => x.linkId === p.linkId) : null;
         if(g){
@@ -3709,17 +3809,18 @@
     const linkId = "lnk_" + Date.now() + "_" + Math.random().toString(36).slice(2,7);
     ccPagos.push({
       id: "pay_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
-      linkId, monto, fecha, desc
+      linkId, monto, fecha, desc, moneda: monedaPago, usd: usdPago, trm: t
     });
     // Se registra también como abono en "Gastos del mes" (vinculado)
     rows.push({
       id: "g_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
       linkId, desc, cat: "abono",
-      cop: monto, usd: (t ? monto/t : 0), trm: t, pago: "credito", markup: 0, fecha
+      cop: monto, usd: usdPago, trm: t, pago: "credito", markup: 0, fecha
     });
     persistCC(); persist();
     ccPagoMonto.value = ""; ccPagoDesc.value = "";
     ccPagoFecha.value = todayISO();
+    ccPagoMoneda.value = 'COP'; ccPagoSyncMoneda();
     renderCC(); render();
     showToast("💚 Pago registrado · también en “Gastos del mes”");
   }
@@ -3963,7 +4064,7 @@
         <div class="pay-item">
           <div class="pi-left">
             ${d}
-            <span class="pi-amt">− ${fmtCOP.format(p.monto)}</span>
+            <span class="pi-amt">− ${fmtCOP.format(p.monto)}${p.moneda === 'USD' ? ' \u00b7 ' + fmtUSD.format(p.usd || 0) : ''}</span>
             <span class="pi-date">${fmtFecha(p.fecha)}</span>
           </div>
           <div class="pi-actions">
