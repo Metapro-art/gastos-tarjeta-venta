@@ -523,12 +523,6 @@
   }
   .btn-wa:hover{ filter:brightness(1.04); transform:translateY(-1px); }
   .btn-wa svg{ width:20px; height:20px; }
-  .refer-tip{
-    background:rgba(224,179,87,.10); border:1px solid rgba(224,179,87,.28);
-    border-radius:12px; padding:13px 15px; margin-top:16px;
-    font-size:13px; color:var(--text); line-height:1.55; text-align:left;
-  }
-  .refer-tip b{ color:var(--gold); }
   .disclaimer{
     font-size:12px; color:var(--text-dim); line-height:1.6;
     margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft);
@@ -703,28 +697,73 @@
   }
   .hint{ font-size:13px; color:var(--text-faint); max-width:55ch; }
   .export-note{ font-size:12.5px; color:var(--text-faint); line-height:1.55; margin-top:14px; max-width:70ch; }
+  /* ---------- Historial de exportaciones ---------- */
+  .hist-modal{ max-width:600px; }
+  .hist-view-modal{ max-width:760px; }
+  .hist-primary{
+    width:100%; background:linear-gradient(180deg,var(--gold),var(--gold-soft)); color:#1a1404;
+    border:none; border-radius:11px; padding:13px; font-weight:700;
+    font-family:'Hanken Grotesk',sans-serif; font-size:15px; cursor:pointer; margin-bottom:9px;
+  }
+  .hist-primary:hover{ filter:brightness(1.07); }
+  .hist-secondary{
+    width:100%; background:transparent; border:1px solid var(--line); color:var(--text-dim);
+    border-radius:11px; padding:12px; font-weight:600;
+    font-family:'Hanken Grotesk',sans-serif; font-size:14px; cursor:pointer; margin-bottom:18px;
+  }
+  .hist-secondary:hover{ border-color:var(--gold-soft); color:var(--gold); }
+  .hist-count{ color:var(--text-faint); font-size:12px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+  .hist-list{ display:flex; flex-direction:column; gap:10px; }
+  .hist-empty{
+    color:var(--text-faint); font-size:13.5px; line-height:1.6; text-align:center;
+    padding:22px 14px; border:1px dashed var(--line); border-radius:12px;
+  }
+  .hist-item{ background:var(--ink); border:1px solid var(--line); border-radius:13px; padding:13px 15px; }
+  .hist-item .hi-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .hist-item .hi-title{ font-weight:700; font-size:14.5px; color:var(--text); line-height:1.35; }
+  .hist-item .hi-meta{ color:var(--text-faint); font-size:12px; margin-top:4px; line-height:1.55; }
+  .hist-item .hi-del{
+    background:none; border:none; color:var(--text-faint); cursor:pointer;
+    font-size:15px; line-height:1; padding:5px 6px; border-radius:8px; flex:0 0 auto;
+  }
+  .hist-item .hi-del:hover{ color:var(--rose); background:rgba(224,121,106,.12); }
+  .hist-actions{ display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  .hist-actions button{
+    background:var(--surface-2); border:1px solid var(--line); color:var(--text-dim);
+    border-radius:9px; padding:8px 12px; font-family:'Hanken Grotesk',sans-serif;
+    font-size:12.5px; font-weight:600; cursor:pointer; transition:all .14s;
+  }
+  .hist-actions button:hover{ border-color:var(--gold-soft); color:var(--gold); }
+  .hist-actions button.hi-open{ color:var(--gold); border-color:rgba(224,179,87,.4); }
+  /* Detalle de un periodo archivado (solo lectura) */
+  .hv-badge{
+    display:inline-flex; align-items:center; gap:6px; background:rgba(95,197,155,.12);
+    border:1px solid rgba(95,197,155,.3); color:var(--emerald); border-radius:999px;
+    padding:4px 12px; font-size:11.5px; font-weight:700; margin-bottom:16px;
+  }
+  .hv-sec{ margin-bottom:20px; }
+  .hv-sec h4{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:9px; font-weight:600; }
+  /* Cada tabla se desplaza dentro de su caja: ni la pagina ni el modal se estiran */
+  .hv-scroll{ overflow:auto; max-height:46vh; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:11px; }
+  .hv-table{ width:100%; border-collapse:collapse; font-size:13px; min-width:440px; }
+  .hv-table th{
+    text-align:left; background:var(--surface-2); color:var(--text-faint); font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.07em; padding:9px 11px; font-weight:600; white-space:nowrap;
+    position:sticky; top:0; z-index:1;
+  }
+  .hv-table td{ padding:9px 11px; border-top:1px solid var(--line-soft); color:var(--text); }
+  /* La fecha en una sola linea: si no cabe, la tabla se desplaza a lo ancho */
+  .hv-table td:first-child{ white-space:nowrap; color:var(--text-dim); }
+  .hv-table td.r, .hv-table th.r{ text-align:right; font-family:'JetBrains Mono',monospace; white-space:nowrap; }
+  .hv-table td.c, .hv-table th.c{ text-align:center; }
+  .hv-table tfoot td{ font-weight:700; color:var(--gold); border-top:1px solid var(--line); }
+  .hv-empty{ padding:14px; color:var(--text-faint); font-size:13px; }
+  @media (max-width:480px){
+    .hist-actions button{ flex:1 1 calc(50% - 4px); text-align:center; }
+    .hv-table{ min-width:400px; }
+  }
 
-  /* ---------- Sección de referidos ---------- */
-  /* Recuadro mini de referidos (abre el modal grande) */
-  .referral-mini{
-    display:flex; align-items:center; gap:13px; width:100%; text-align:left;
-    background:linear-gradient(135deg, rgba(224,179,87,.12), rgba(224,179,87,.03));
-    border:1px solid rgba(224,179,87,.3); border-radius:14px;
-    padding:14px 16px; margin:8px 0 24px; cursor:pointer; transition:all .16s;
-    font-family:'Hanken Grotesk',sans-serif;
-  }
-  .referral-mini:hover{ border-color:var(--gold-soft); background:linear-gradient(135deg, rgba(224,179,87,.18), rgba(224,179,87,.05)); }
-  .referral-mini .rm-emoji{ font-size:26px; flex:0 0 auto; }
-  .referral-mini .rm-text{ flex:1; color:var(--text); font-size:14px; line-height:1.4; }
-  .referral-mini .rm-text b{ color:var(--gold); }
-  .referral-mini .rm-text small{ color:var(--text-dim); font-size:12.5px; }
-  .referral-mini .rm-arrow{ flex:0 0 auto; color:var(--gold); font-size:24px; font-weight:700; }
-  /* Botón "Ver cómo funciona" dentro de avisos */
-  .refer-more{
-    background:none; border:none; color:var(--gold); cursor:pointer; font-weight:700;
-    font-family:inherit; font-size:13px; text-decoration:underline; padding:0; margin-left:2px;
-  }
-  .refer-more:hover{ filter:brightness(1.15); }
+
   /* Label con enlace a la derecha (Categoría + Crear/editar) */
   .label-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; }
   .cat-edit-link{
@@ -1281,7 +1320,6 @@
       Escríbeme por WhatsApp
     </a>
     <div class="gate-status" id="deniedActions"></div>
-    <div class="refer-tip">🎁 <b>Tip:</b> una vez actives tu acceso, ganas <b>$5.000</b> de vuelta en tu cuenta por cada persona confirmada que invites y se suscriba. ¡Tu acceso se puede pagar solo: refiere y gana! <button class="refer-more" id="referMoreActivate">Ver cómo funciona</button></div>
     <div class="disclaimer">El pago es único: no se cobran mensualidades ni cargos recurrentes. El acceso se mantiene mientras el servicio esté disponible. Como toda herramienta digital, la aplicación podría modificarse o descontinuarse en el futuro; al activar tu acceso aceptas esta condición. Al activar tu acceso también aceptas nuestra <a href="#" class="privacy-link">política de privacidad</a>.</div>
   </div>
 </div>
@@ -1331,7 +1369,6 @@
     <span class="badge-admin" id="ubAdmin" style="display:none">ADMIN</span>
     <div class="ub-actions">
       <button class="btn-install" id="btnCats">🏷️ Mis categorías</button>
-      <button class="btn-install" id="btnRefer">🎁 Refiere y gana</button>
       <button class="btn-install" id="btnInstall">📲 Instalar app</button>
       <button class="btn-logout" id="btnLogout">Cerrar sesión</button>
     </div>
@@ -1674,12 +1711,6 @@
 
   </div><!-- /viewTarjeta -->
 
-  <button class="referral-mini" id="referralMini">
-    <span class="rm-emoji">🎁</span>
-    <span class="rm-text"><b>Refiere y gana $5.000</b><br><small>Invita a un amigo y gana por cada uno que active. Toca para ver cómo.</small></span>
-    <span class="rm-arrow">›</span>
-  </button>
-
   <div class="actions">
     <p class="hint">💾 Tus datos se guardan solos en tu cuenta y se sincronizan en todos tus dispositivos. Aquí puedes además descargar tu información.</p>
     <div class="action-btns">
@@ -1691,11 +1722,12 @@
           <button data-fmt="json">💾 Copia de seguridad <small>(.json)</small></button>
         </div>
       </div>
+      <button class="btn-ghost" id="btnHistorial">📚 Historial de exportaciones</button>
       <button class="btn-ghost" id="btnImport">⬆ Importar una copia</button>
       <button class="btn-reset" id="btnReset">↺ Borrar todo</button>
       <input type="file" id="fileImport" accept="application/json,.json" style="display:none" />
     </div>
-    <p class="export-note"><b>Exportar mis gastos</b> te deja descargar tu información en tres formatos: <b>Excel</b> (una hoja de cálculo que puedes abrir en Excel o Google Sheets para hacer tus propias cuentas), <b>PDF</b> (un documento listo para imprimir o archivar) y <b>copia de seguridad</b> (un archivo .json que luego puedes volver a cargar con “Importar”). Todos incluyen tus gastos del mes, las compras y los pagos de tu tarjeta.</p>
+    <p class="export-note"><b>Exportar mis gastos</b> te deja descargar tu información en tres formatos: <b>Excel</b> (una hoja de cálculo que puedes abrir en Excel o Google Sheets para hacer tus propias cuentas), <b>PDF</b> (un documento listo para imprimir o archivar) y <b>copia de seguridad</b> (un archivo .json que luego puedes volver a cargar con “Importar”). Todos incluyen tus gastos del mes, las compras y los pagos de tu tarjeta. En <b>Historial de exportaciones</b> puedes archivar el periodo que llevas: queda guardado en tu cuenta, lo abres cuando quieras y lo vuelves a descargar en PDF, Excel o .json.</p>
   </div>
 
   <div class="app-foot">
@@ -1819,26 +1851,51 @@
   </div>
 </div>
 
-<!-- ===== Modal: referidos (Refiere y gana) ===== -->
-<div class="modal-overlay" id="referralModal">
+<!-- ===== Modal: historial de exportaciones ===== -->
+<div class="modal-overlay" id="histModal">
+  <div class="modal hist-modal">
+    <h3>📚 Historial de exportaciones</h3>
+    <div class="msub">Archiva el periodo que llevas registrado y guárdalo aquí. Cada periodo archivado queda en tu cuenta, se sincroniza entre tus dispositivos, y lo puedes abrir o descargar cuando quieras.</div>
+    <button class="hist-primary" id="btnArchivar">📦 Archivar el periodo actual</button>
+    <button class="hist-secondary" id="btnHistImport">⬆ Importar al historial <span style="opacity:.7">(desde un .json)</span></button>
+    <div class="hist-count" id="histCount">—</div>
+    <div class="hist-list" id="histList"></div>
+    <input type="file" id="fileHistImport" accept="application/json,.json" style="display:none" />
+    <button class="modal-close" id="closeHist" style="margin-top:18px">Cerrar</button>
+  </div>
+</div>
+
+<!-- ===== Modal: confirmar archivado ===== -->
+<div class="modal-overlay" id="archModal">
   <div class="modal">
-    <h3>🎁 Refiere y gana <span style="font-family:'JetBrains Mono',monospace;color:var(--gold)">$5.000</span></h3>
-    <div class="msub">Por cada amigo que active su acceso gracias a ti, te devolvemos <b>$5.000 COP</b> a tu llave BreB. ¡Sin límite!</div>
-    <div style="background:rgba(224,179,87,.08);border:1px solid rgba(224,179,87,.25);border-radius:12px;padding:16px;margin-bottom:6px">
-      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:14px;color:var(--text);line-height:1.5">
-        <span style="flex:0 0 24px;height:24px;border-radius:50%;background:rgba(224,179,87,.18);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace">1</span>
-        <div>Cuéntale a tu amigo sobre la app y pásale el enlace.</div>
-      </div>
-      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:14px;color:var(--text);line-height:1.5">
-        <span style="flex:0 0 24px;height:24px;border-radius:50%;background:rgba(224,179,87,.18);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace">2</span>
-        <div>Cuando él active su acceso, que <b style="color:var(--gold)">mencione por WhatsApp tu correo con el que te registraste y tu llave BreB</b>.</div>
-      </div>
-      <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text);line-height:1.5">
-        <span style="flex:0 0 24px;height:24px;border-radius:50%;background:rgba(224,179,87,.18);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:'JetBrains Mono',monospace">3</span>
-        <div>Apenas confirmemos su pago, te reembolsamos tus <b style="color:var(--gold)">$5.000</b>. 🎉</div>
-      </div>
+    <h3>📦 Archivar el periodo actual</h3>
+    <div class="msub">Se guardará en tu historial una copia completa de lo que tienes ahora:</div>
+    <div style="background:rgba(224,179,87,.08);border:1px solid rgba(224,179,87,.28);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;color:var(--text);line-height:1.5">
+      <b id="archTitulo" style="color:var(--gold)">—</b><br>
+      <span id="archDetalle" style="font-size:13px;color:var(--text-dim)">—</span>
     </div>
-    <button class="modal-close" id="closeReferral">Entendido</button>
+    <div style="background:rgba(224,121,106,.10);border:1px solid rgba(224,121,106,.3);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:13.5px;color:var(--text);line-height:1.55">
+      ⚠️ Al archivar, <b>la pantalla principal queda en blanco</b> para que empieces un periodo nuevo: se quitan los gastos del mes, las compras y los pagos de tarjeta que ves ahora. <b>No se pierden</b>: quedan guardados en el historial y los puedes abrir o descargar cuando quieras.<br><br>
+      Tu presupuesto, el cupo de la tarjeta, tus categorías y tus gastos fijos <b>no se tocan</b>.
+    </div>
+    <button class="modal-close" id="archConfirm">📦 Sí, archivar y empezar de cero</button>
+    <button id="archCancel" style="width:100%;margin-top:10px;background:none;border:1px solid var(--line);color:var(--text-dim);border-radius:11px;padding:12px;font-weight:600;font-family:'Hanken Grotesk',sans-serif;font-size:14px;cursor:pointer">Cancelar</button>
+  </div>
+</div>
+
+<!-- ===== Modal: ver un periodo archivado (solo lectura) ===== -->
+<div class="modal-overlay" id="histViewModal">
+  <div class="modal hist-view-modal">
+    <h3 id="histViewTitle">—</h3>
+    <div class="msub" id="histViewSub">—</div>
+    <div class="hv-badge">👁️ Solo lectura · no se puede editar</div>
+    <div id="histViewBody"></div>
+    <div class="hist-actions" style="margin-bottom:16px">
+      <button data-vact="pdf">📄 Descargar PDF</button>
+      <button data-vact="csv">📊 Descargar Excel</button>
+      <button data-vact="json">💾 Descargar .json</button>
+    </div>
+    <button class="modal-close" id="closeHistView">Cerrar</button>
   </div>
 </div>
 
@@ -1984,20 +2041,6 @@
 
     // Botones que abren el tutorial
     ['btnInstall','btnDemoInstall'].forEach(id=>{
-      const b = document.getElementById(id);
-      if(b) b.addEventListener('click', open);
-    });
-  })();
-
-  // ====== Modal de referidos ======
-  (function(){
-    const modal = document.getElementById('referralModal');
-    const open = ()=> modal.classList.add('show');
-    const close = ()=> modal.classList.remove('show');
-    document.getElementById('closeReferral').addEventListener('click', close);
-    modal.addEventListener('click', (e)=>{ if(e.target === modal) close(); });
-    // Todos los puntos de entrada al modal de referidos
-    ['btnRefer','referralMini','referMoreActivate'].forEach(id=>{
       const b = document.getElementById(id);
       if(b) b.addEventListener('click', open);
     });
@@ -2469,6 +2512,11 @@
   let ccRows = load(KEY_CC, []);       // compras tarjeta [{id, desc, usd, cop, trm, cuotas, markup, fecha}]
   let cupo = load(KEY_CUPO, null);     // cupo total de la tarjeta
   let ccPagos = load(KEY_CCPAY, []);   // pagos/abonos [{id, monto, fecha}]
+
+  // Historial de exportaciones: instantaneas archivadas de meses anteriores.
+  // Cada entrada: {id, titulo, desde, hasta, archivadoEl, nGastos, nCompras, nPagos, rows, ccRows, ccPagos, budget, cupo}
+  const KEY_HIST = "gastos_app_hist_v1";
+  let historial = normalizarHistorial(load(KEY_HIST, []));
   catCustom = load(KEY_CATS, {});      // ahora sí cargamos la personalización guardada
   recurrentes = load(KEY_RECUR, []);   // plantillas de gastos fijos
   refreshCategorias();
@@ -2535,8 +2583,7 @@
 
   function buildWhatsappLink(email){
     const msg = "Hola, quiero activar mi acceso a Control de Gastos. Ya realicé el pago de " + PRECIO +
-                " con BreB (adjunto captura). Mi correo de Google es: " + (email || "") +
-                "\n\n¿Te refirió alguien? Si es así, escribe aquí el correo y la llave BreB de quien te recomendó la app (para darle su recompensa): ";
+                " con BreB (adjunto captura). Mi correo de Google es: " + (email || "");
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
   }
   // Muestra la pantalla de activación. origin = 'demo' o 'login'
@@ -2625,9 +2672,24 @@
   //  En modo demo NO se guarda nada (ni local ni nube): es solo prueba.
   function cloudWrite(){
     if(demoMode || !userRef) return;
-    try{ userRef.set({ rows, budget, ccRows, cupo:(cupo==null?null:cupo), ccPagos, catCustom, recurrentes, updatedAt:Date.now() }); }
+    // update (y no set) para no borrar ramas hermanas como "historial"
+    try{ userRef.update({ rows, budget, ccRows, cupo:(cupo==null?null:cupo), ccPagos, catCustom, recurrentes, updatedAt:Date.now() }); }
     catch(e){ console.warn("Error guardando:", e); }
   }
+  // Firebase devuelve los arreglos como objeto si tienen huecos: lo dejamos siempre como arreglo.
+  function normalizarHistorial(v){
+    if(Array.isArray(v)) return v.filter(Boolean);
+    if(v && typeof v === "object") return Object.keys(v).map(k=>v[k]).filter(Boolean);
+    return [];
+  }
+  // El historial vive en su propia rama (users/<uid>/historial) para no reescribirlo en cada gasto.
+  function persistHistorial(){
+    if(!demoMode) save(KEY_HIST, historial);
+    if(demoMode || !userRef) return;
+    try{ userRef.child("historial").set(historial); }
+    catch(e){ console.warn("Error guardando el historial:", e); }
+  }
+
   function persist(){ if(!demoMode) save(KEY, rows); cloudWrite(); }
   function persistBudget(){ if(!demoMode) save(KEY_BUDGET, budget); cloudWrite(); }
   function persistCC(){ if(!demoMode){ save(KEY_CC, ccRows); save(KEY_CUPO, cupo); save(KEY_CCPAY, ccPagos); } cloudWrite(); }
@@ -2639,12 +2701,14 @@
     rows = []; budget = { ingreso:null, objetivo:null, moneda:"COP" };
     ccRows = []; cupo = null; ccPagos = [];
     catCustom = {}; recurrentes = []; refreshCategorias();
+    historial = [];
     document.getElementById('demoPrice').style.display = "";
     document.getElementById('userbar').style.display = "none";
     document.getElementById('adminPanel').style.display = "none";
     fillBudgetInputs(); fillCupoInput(); fillCategoriaSelect();
     showOnly(appWrap);
     renderTrm(); render(); renderCC(); renderRecurrentes(); fetchTRM();
+    if(typeof renderHistorial === 'function') renderHistorial();
   }
 
   // ---------- Autorización ----------
@@ -2678,10 +2742,12 @@
       ccPagos = Array.isArray(data.ccPagos) ? data.ccPagos : [];
       catCustom = (data.catCustom && typeof data.catCustom === 'object') ? data.catCustom : {};
       recurrentes = Array.isArray(data.recurrentes) ? data.recurrentes : [];
+      historial = normalizarHistorial(data.historial);
       refreshCategorias();
-      save(KEY, rows); save(KEY_BUDGET, budget); save(KEY_CC, ccRows); save(KEY_CUPO, cupo); save(KEY_CCPAY, ccPagos); save(KEY_CATS, catCustom); save(KEY_RECUR, recurrentes);
+      save(KEY, rows); save(KEY_BUDGET, budget); save(KEY_CC, ccRows); save(KEY_CUPO, cupo); save(KEY_CCPAY, ccPagos); save(KEY_CATS, catCustom); save(KEY_RECUR, recurrentes); save(KEY_HIST, historial);
       fillBudgetInputs(); fillCupoInput(); fillCategoriaSelect();
       render(); renderCC(); if(typeof renderRecurrentes==='function') renderRecurrentes();
+      if(typeof renderHistorial === 'function') renderHistorial();
     });
 
     showOnly(appWrap);
@@ -3349,12 +3415,26 @@
   function stampHoy(){ return new Date().toISOString().slice(0,10); }
 
   // Exportar a JSON (copia de seguridad)
-  function exportarJSON(){
+  // Conjunto de datos que se exporta: si no se pasa ninguno, se usan los datos actuales de la app.
+  function datosActuales(){ return { rows, budget, ccRows, cupo, ccPagos }; }
+  function datosDe(d){
+    if(!d || !Array.isArray(d.rows)) return datosActuales();
+    return {
+      rows:    Array.isArray(d.rows)    ? d.rows    : [],
+      budget:  d.budget || null,
+      ccRows:  Array.isArray(d.ccRows)  ? d.ccRows  : [],
+      cupo:    (d.cupo == null ? null : d.cupo),
+      ccPagos: Array.isArray(d.ccPagos) ? d.ccPagos : []
+    };
+  }
+
+  function exportarJSON(d, nombre){
+    const D = datosDe(d);
     const backup = {
       app: "control-gastos", version: 3, exportadoEl: new Date().toISOString(),
-      rows, budget, ccRows, cupo, ccPagos
+      rows: D.rows, budget: D.budget, ccRows: D.ccRows, cupo: D.cupo, ccPagos: D.ccPagos
     };
-    descargarArchivo(JSON.stringify(backup, null, 2), "respaldo-gastos-" + stampHoy() + ".json", "application/json");
+    descargarArchivo(JSON.stringify(backup, null, 2), (nombre || "respaldo-gastos-" + stampHoy()) + ".json", "application/json");
   }
 
   // Exportar a CSV (Excel / hoja de cálculo)
@@ -3362,63 +3442,65 @@
     const s = String(v == null ? "" : v);
     return /[",;\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
   }
-  function exportarCSV(){
+  function exportarCSV(d, titulo, nombre){
+    const D = datosDe(d);
     const sep = ";";   // Excel en español usa ; como separador
     const L = [];
-    L.push("CONTROL DE GASTOS - Exportado el " + stampHoy());
+    L.push("CONTROL DE GASTOS" + (titulo ? " - " + titulo : "") + " - Exportado el " + stampHoy());
     L.push("");
     // Gastos del mes
     L.push("GASTOS DEL MES");
     L.push(["Fecha","Descripción","Categoría","Pagado con","COP","USD","TRM"].map(csvCampo).join(sep));
-    rows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(r=>{
+    D.rows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(r=>{
       const c = catById(r.cat);
       const pago = r.pago==='credito'?'Crédito':r.pago==='debito'?'Débito':r.pago==='transferencia'?'Transferencia':r.pago==='efectivo'?'Efectivo':'';
       L.push([r.fecha, r.desc, c.nombre, pago, Math.round(r.cop), (r.usd!=null?r.usd.toFixed(2):''), (r.trm||'')].map(csvCampo).join(sep));
     });
-    const totCop = rows.reduce((s,r)=>s+(r.cop||0),0);
+    const totCop = D.rows.reduce((s,r)=>s+(r.cop||0),0);
     L.push(["","","","","TOTAL COP:",Math.round(totCop)].map(csvCampo).join(sep));
     L.push(""); L.push("");
     // Compras de tarjeta
     L.push("COMPRAS CON TARJETA DE CRÉDITO");
     L.push(["Fecha","Descripción","COP","USD","Cuotas","TRM"].map(csvCampo).join(sep));
-    ccRows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(r=>{
+    D.ccRows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(r=>{
       L.push([r.fecha, r.desc, Math.round(r.cop), (r.usd!=null?r.usd.toFixed(2):''), (r.cuotas||1), (r.trm||'')].map(csvCampo).join(sep));
     });
-    const totCC = ccRows.reduce((s,r)=>s+(r.cop||0),0);
+    const totCC = D.ccRows.reduce((s,r)=>s+(r.cop||0),0);
     L.push(["","","","TOTAL COP:",Math.round(totCC)].map(csvCampo).join(sep));
     L.push(""); L.push("");
     // Pagos / abonos de tarjeta
     L.push("PAGOS Y ABONOS DE TARJETA");
     L.push(["Fecha","Monto COP"].map(csvCampo).join(sep));
-    ccPagos.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(p=>{
+    D.ccPagos.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).forEach(p=>{
       L.push([p.fecha, Math.round(p.monto)].map(csvCampo).join(sep));
     });
-    const totPag = ccPagos.reduce((s,p)=>s+(p.monto||0),0);
+    const totPag = D.ccPagos.reduce((s,p)=>s+(p.monto||0),0);
     L.push(["TOTAL pagado:",Math.round(totPag)].map(csvCampo).join(sep));
     // BOM para que Excel respete los acentos
-    descargarArchivo("\uFEFF" + L.join("\r\n"), "gastos-" + stampHoy() + ".csv", "text/csv;charset=utf-8");
+    descargarArchivo("\uFEFF" + L.join("\r\n"), (nombre || "gastos-" + stampHoy()) + ".csv", "text/csv;charset=utf-8");
   }
 
   // Exportar a PDF (ventana imprimible)
-  function exportarPDF(){
+  function exportarPDF(d, titulo){
+    const D = datosDe(d);
     const fmtP = (n)=> "$" + Math.round(n).toLocaleString('es-CO');
     const fmtU = (n)=> "US$" + (n!=null? n.toFixed(2): "0.00");
-    const filasG = rows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(r=>{
+    const filasG = D.rows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(r=>{
       const c = catById(r.cat);
       const pago = r.pago==='credito'?'Crédito':r.pago==='debito'?'Débito':r.pago==='transferencia'?'Transferencia':r.pago==='efectivo'?'Efectivo':'';
       return `<tr><td>${fmtFecha(r.fecha)}</td><td>${escapeHtml(r.desc)}</td><td>${escapeHtml(catLabel(c))}</td><td>${pago}</td><td class="r">${fmtP(r.cop)}</td><td class="r">${fmtU(r.usd)}</td></tr>`;
     }).join("");
-    const totCop = rows.reduce((s,r)=>s+(r.cop||0),0);
-    const filasCC = ccRows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(r=>
+    const totCop = D.rows.reduce((s,r)=>s+(r.cop||0),0);
+    const filasCC = D.ccRows.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(r=>
       `<tr><td>${fmtFecha(r.fecha)}</td><td>${escapeHtml(r.desc)}</td><td class="c">${r.cuotas||1}x</td><td class="r">${fmtP(r.cop)}</td><td class="r">${fmtU(r.usd)}</td></tr>`
     ).join("");
-    const totCC = ccRows.reduce((s,r)=>s+(r.cop||0),0);
-    const filasPag = ccPagos.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(p=>
+    const totCC = D.ccRows.reduce((s,r)=>s+(r.cop||0),0);
+    const filasPag = D.ccPagos.slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(p=>
       `<tr><td>${fmtFecha(p.fecha)}</td><td class="r">${fmtP(p.monto)}</td></tr>`
     ).join("");
-    const totPag = ccPagos.reduce((s,p)=>s+(p.monto||0),0);
+    const totPag = D.ccPagos.reduce((s,p)=>s+(p.monto||0),0);
     const saldo = totCC - totPag;
-    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Control de Gastos - ${stampHoy()}</title>
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Control de Gastos - ${titulo ? titulo : stampHoy()}</title>
     <style>
       *{ box-sizing:border-box; }
       body{ font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:#1a1a1a; padding:32px; max-width:820px; margin:auto; }
@@ -3436,7 +3518,7 @@
     </style></head><body>
     <button class="pbtn" onclick="window.print()">🖨️ Imprimir o guardar como PDF</button>
     <h1>Control de Gastos</h1>
-    <div class="meta">Reporte generado el ${fmtFecha(stampHoy())}</div>
+    <div class="meta">${titulo ? escapeHtml(titulo) + " &nbsp;·&nbsp; " : ""}Reporte generado el ${fmtFecha(stampHoy())}</div>
     <h2>Gastos del mes</h2>
     <table><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Pagado con</th><th class="r">COP</th><th class="r">USD</th></tr></thead>
     <tbody>${filasG || '<tr><td colspan="6">Sin gastos registrados</td></tr>'}</tbody>
@@ -3497,6 +3579,283 @@
         alert("Ese archivo no es un respaldo válido de la app.");
       }
       fileImport.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+
+  // ======================================================================
+  //  Historial de exportaciones
+  //  Cada entrada es una instantanea (gastos + compras + pagos de tarjeta)
+  //  guardada en la cuenta del usuario, en users/<uid>/historial.
+  // ======================================================================
+  const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio",
+                    "julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const esFecha = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v));
+  const plural = (n, sing, plur) => n + " " + (n === 1 ? sing : plur);
+  const fmtCop0 = (n) => "$" + Math.round(n || 0).toLocaleString('es-CO');
+
+  // Todas las fechas de un conjunto de datos, ordenadas de la mas antigua a la mas reciente
+  function fechasDe(d){
+    const out = [];
+    [d.rows, d.ccRows, d.ccPagos].forEach(lista=>{
+      (Array.isArray(lista) ? lista : []).forEach(r=>{
+        if(r && esFecha(r.fecha)) out.push(String(r.fecha));
+      });
+    });
+    return out.sort();
+  }
+
+  // "Gastos de junio a julio 2026" a partir del rango real de los registros
+  function tituloRango(desde, hasta){
+    if(!esFecha(desde) || !esFecha(hasta)) return "Gastos archivados";
+    const [ya, ma] = desde.split('-').map(Number);
+    const [yb, mb] = hasta.split('-').map(Number);
+    const a = MESES_ES[ma-1], b = MESES_ES[mb-1];
+    if(!a || !b) return "Gastos archivados";
+    if(ya === yb && ma === mb) return "Gastos de " + a + " " + ya;
+    if(ya === yb)              return "Gastos de " + a + " a " + b + " " + ya;
+    return "Gastos de " + a + " " + ya + " a " + b + " " + yb;
+  }
+
+  // Nombre de archivo sugerido para las descargas de una entrada
+  function nombreArchivoHist(h){
+    const a = String(h.desde || "").slice(0,7), b = String(h.hasta || "").slice(0,7);
+    if(a && b) return (a === b) ? a : (a + "_a_" + b);
+    return String(h.archivadoEl || "").slice(0,10) || stampHoy();
+  }
+
+  // Construye una entrada del historial a partir de un conjunto de datos
+  function nuevaEntradaHistorial(d, archivadoEl){
+    const D = datosDe(d);
+    const f = fechasDe(D);
+    const desde = f.length ? f[0] : null;
+    const hasta = f.length ? f[f.length-1] : null;
+    return {
+      id: "hist_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+      titulo: tituloRango(desde, hasta),
+      desde: desde, hasta: hasta,
+      archivadoEl: archivadoEl || new Date().toISOString(),
+      nGastos: D.rows.length, nCompras: D.ccRows.length, nPagos: D.ccPagos.length,
+      rows: D.rows, ccRows: D.ccRows, ccPagos: D.ccPagos,
+      budget: D.budget, cupo: D.cupo
+    };
+  }
+
+  // Periodo mas reciente primero
+  function historialOrdenado(){
+    return historial.slice().filter(Boolean).sort((a,b)=>{
+      const ka = String(a.hasta || a.archivadoEl || "");
+      const kb = String(b.hasta || b.archivadoEl || "");
+      if(ka !== kb) return kb.localeCompare(ka);
+      return String(b.archivadoEl || "").localeCompare(String(a.archivadoEl || ""));
+    });
+  }
+
+  const histModal     = document.getElementById('histModal');
+  const archModal     = document.getElementById('archModal');
+  const histViewModal = document.getElementById('histViewModal');
+  const histList      = document.getElementById('histList');
+
+  function renderHistorial(){
+    if(!histList) return;
+    const lista = historialOrdenado();
+    const cnt = document.getElementById('histCount');
+    if(cnt) cnt.textContent = lista.length === 0 ? "Sin periodos archivados"
+                                                 : plural(lista.length, "periodo archivado", "periodos archivados");
+    if(lista.length === 0){
+      histList.innerHTML = '<div class="hist-empty">Aqu&iacute; aparecer&aacute;n los periodos que archives.<br>Cada uno guarda tus gastos, las compras y los pagos de tu tarjeta, y lo puedes abrir o descargar cuando quieras.</div>';
+      return;
+    }
+    histList.innerHTML = lista.map(h=>{
+      const nG = h.nGastos || 0, nC = h.nCompras || 0, nP = h.nPagos || 0;
+      const totG = (Array.isArray(h.rows) ? h.rows : []).reduce((s,r)=> s + (r.cop||0), 0);
+      const fArch = String(h.archivadoEl || "").slice(0,10);
+      return '<div class="hist-item" data-id="' + escapeHtml(h.id) + '">' +
+        '<div class="hi-top">' +
+          '<div>' +
+            '<div class="hi-title">' + escapeHtml(h.titulo || "Gastos archivados") + '</div>' +
+            '<div class="hi-meta">' + plural(nG,"gasto","gastos") + ' &middot; ' + plural(nC,"compra","compras") + ' de tarjeta &middot; ' + plural(nP,"pago","pagos") + '<br>' +
+              'Total gastos: ' + fmtCop0(totG) + (esFecha(fArch) ? ' &middot; archivado el ' + escapeHtml(fmtFecha(fArch)) : '') + '</div>' +
+          '</div>' +
+          '<button class="hi-del" data-act="del" title="Quitar del historial" aria-label="Quitar del historial">&#128465;</button>' +
+        '</div>' +
+        '<div class="hist-actions">' +
+          '<button class="hi-open" data-act="ver">&#128065;&#65039; Abrir</button>' +
+          '<button data-act="pdf">&#128196; PDF</button>' +
+          '<button data-act="csv">&#128202; Excel</button>' +
+          '<button data-act="json">&#128190; .json</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // Descargas de una entrada (se reutilizan los mismos exportadores de siempre)
+  function descargarEntrada(h, fmt){
+    const base = nombreArchivoHist(h);
+    if(fmt === 'pdf'){ exportarPDF(h, h.titulo); }
+    else if(fmt === 'csv'){ exportarCSV(h, h.titulo, "gastos-" + base); showToast("\uD83D\uDCCA Descargando tu hoja de c\u00e1lculo"); }
+    else if(fmt === 'json'){ exportarJSON(h, "respaldo-gastos-" + base); showToast("\uD83D\uDCBE Descargando tu copia de seguridad"); }
+  }
+
+  // ---------- Detalle en solo lectura ----------
+  function tablaHV(titulo, cabeceras, filas, vacio){
+    const ths = cabeceras.map(c=> '<th' + (c.cls ? ' class="'+c.cls+'"' : '') + '>' + c.t + '</th>').join("");
+    const cuerpo = filas.length ? filas.join("") : '<tr><td colspan="' + cabeceras.length + '" class="hv-empty">' + vacio + '</td></tr>';
+    return '<div class="hv-sec"><h4>' + titulo + '</h4><div class="hv-scroll"><table class="hv-table">' +
+           '<thead><tr>' + ths + '</tr></thead><tbody>' + cuerpo + '</tbody></table></div></div>';
+  }
+
+  function abrirHistorialDetalle(h){
+    const D = datosDe(h);
+    const porFecha = (a,b)=> String(a.fecha).localeCompare(String(b.fecha));
+    document.getElementById('histViewTitle').textContent = h.titulo || "Gastos archivados";
+    const fArch = String(h.archivadoEl || "").slice(0,10);
+    document.getElementById('histViewSub').textContent =
+      (esFecha(h.desde) && esFecha(h.hasta) ? "Del " + fmtFecha(h.desde) + " al " + fmtFecha(h.hasta) : "Periodo archivado") +
+      (esFecha(fArch) ? " \u00b7 archivado el " + fmtFecha(fArch) : "");
+
+    const fG = D.rows.slice().sort(porFecha).map(r=>{
+      const c = catById(r.cat);
+      const pago = r.pago==='credito'?'Cr\u00e9dito':r.pago==='debito'?'D\u00e9bito':r.pago==='transferencia'?'Transferencia':r.pago==='efectivo'?'Efectivo':'\u2014';
+      return '<tr><td>' + escapeHtml(fmtFecha(r.fecha)) + '</td><td>' + escapeHtml(r.desc || "") + '</td><td>' +
+             escapeHtml(catLabel(c)) + '</td><td>' + pago + '</td><td class="r">' + fmtCop0(r.cop) + '</td></tr>';
+    });
+    const totG = D.rows.reduce((s,r)=> s + (r.cop||0), 0);
+
+    const fCC = D.ccRows.slice().sort(porFecha).map(r=>
+      '<tr><td>' + escapeHtml(fmtFecha(r.fecha)) + '</td><td>' + escapeHtml(r.desc || "") + '</td><td class="c">' +
+      (r.cuotas || 1) + 'x</td><td class="r">' + fmtCop0(r.cop) + '</td></tr>');
+    const totCC = D.ccRows.reduce((s,r)=> s + (r.cop||0), 0);
+
+    const fP = D.ccPagos.slice().sort(porFecha).map(p=>
+      '<tr><td>' + escapeHtml(fmtFecha(p.fecha)) + '</td><td>' + escapeHtml(p.desc || "Abono a la tarjeta") +
+      '</td><td class="r">' + fmtCop0(p.monto) + '</td></tr>');
+    const totP = D.ccPagos.reduce((s,p)=> s + (p.monto||0), 0);
+
+    document.getElementById('histViewBody').innerHTML =
+      tablaHV("Gastos del mes",
+        [{t:"Fecha"},{t:"Descripci\u00f3n"},{t:"Categor\u00eda"},{t:"Pagado con"},{t:"COP", cls:"r"}],
+        fG, "Sin gastos registrados") +
+      '<div class="hi-meta" style="margin:-12px 0 20px">Total gastos: <b style="color:var(--gold)">' + fmtCop0(totG) + '</b></div>' +
+      tablaHV("Compras con tarjeta de cr\u00e9dito",
+        [{t:"Fecha"},{t:"Descripci\u00f3n"},{t:"Cuotas", cls:"c"},{t:"COP", cls:"r"}],
+        fCC, "Sin compras registradas") +
+      '<div class="hi-meta" style="margin:-12px 0 20px">Deuda: <b style="color:var(--gold)">' + fmtCop0(totCC) +
+        '</b> &middot; pagado: <b style="color:var(--gold)">' + fmtCop0(totP) +
+        '</b> &middot; saldo: <b style="color:var(--gold)">' + fmtCop0(totCC - totP) + '</b></div>' +
+      tablaHV("Pagos y abonos de tarjeta",
+        [{t:"Fecha"},{t:"Descripci\u00f3n"},{t:"Monto", cls:"r"}],
+        fP, "Sin pagos registrados");
+
+    histViewModal.dataset.id = h.id;
+    histViewModal.classList.add('show');
+  }
+
+  // ---------- Archivar el periodo actual ----------
+  function pedirArchivar(){
+    if(rows.length === 0 && ccRows.length === 0 && ccPagos.length === 0){
+      showToast("Todav\u00eda no hay nada que archivar");
+      return;
+    }
+    const D = datosActuales();
+    const f = fechasDe(D);
+    document.getElementById('archTitulo').textContent = tituloRango(f[0] || null, f[f.length-1] || null);
+    document.getElementById('archDetalle').textContent =
+      plural(rows.length,"gasto","gastos") + " \u00b7 " + plural(ccRows.length,"compra","compras") +
+      " de tarjeta \u00b7 " + plural(ccPagos.length,"pago","pagos");
+    archModal.classList.add('show');
+  }
+
+  function archivarPeriodo(){
+    // Nunca guardamos un periodo vacio en el historial
+    if(rows.length === 0 && ccRows.length === 0 && ccPagos.length === 0){
+      archModal.classList.remove('show');
+      showToast("Todavía no hay nada que archivar");
+      return;
+    }
+    const entrada = nuevaEntradaHistorial(datosActuales());
+    historial = historial.concat([entrada]);
+    persistHistorial();
+    // El periodo ya quedo guardado: la pantalla principal arranca en blanco.
+    rows = []; ccRows = []; ccPagos = [];
+    persist(); persistCC();
+    render(); renderCC(); renderHistorial();
+    archModal.classList.remove('show');
+    showToast("\uD83D\uDCDA " + entrada.titulo + " \u00b7 guardado en tu historial");
+  }
+
+  function borrarEntradaHistorial(h){
+    const ok = confirm('\u00bfQuitar "' + (h.titulo || "este periodo") + '" del historial?\n\n' +
+                       'Se borra la copia guardada en tu cuenta y no se puede deshacer. ' +
+                       'Si quieres conservarla, desc\u00e1rgala antes en PDF, Excel o .json.');
+    if(!ok) return;
+    historial = historial.filter(x => x && x.id !== h.id);
+    persistHistorial();
+    renderHistorial();
+    if(histViewModal.dataset.id === h.id) histViewModal.classList.remove('show');
+    showToast("Periodo quitado del historial");
+  }
+
+  // ---------- Conexiones ----------
+  document.getElementById('btnHistorial').addEventListener('click', ()=>{
+    renderHistorial();
+    histModal.classList.add('show');
+  });
+  document.getElementById('closeHist').addEventListener('click', ()=> histModal.classList.remove('show'));
+  histModal.addEventListener('click', (e)=>{ if(e.target === histModal) histModal.classList.remove('show'); });
+
+  document.getElementById('btnArchivar').addEventListener('click', pedirArchivar);
+  document.getElementById('archConfirm').addEventListener('click', archivarPeriodo);
+  document.getElementById('archCancel').addEventListener('click', ()=> archModal.classList.remove('show'));
+  archModal.addEventListener('click', (e)=>{ if(e.target === archModal) archModal.classList.remove('show'); });
+
+  document.getElementById('closeHistView').addEventListener('click', ()=> histViewModal.classList.remove('show'));
+  histViewModal.addEventListener('click', (e)=>{ if(e.target === histViewModal) histViewModal.classList.remove('show'); });
+
+  histList.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-act]'); if(!btn) return;
+    const item = btn.closest('.hist-item'); if(!item) return;
+    const h = historial.find(x => x && x.id === item.dataset.id); if(!h) return;
+    const act = btn.dataset.act;
+    if(act === 'ver')      abrirHistorialDetalle(h);
+    else if(act === 'del') borrarEntradaHistorial(h);
+    else                   descargarEntrada(h, act);
+  });
+
+  histViewModal.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-vact]'); if(!btn) return;
+    const h = historial.find(x => x && x.id === histViewModal.dataset.id); if(!h) return;
+    descargarEntrada(h, btn.dataset.vact);
+  });
+
+  // ---------- Importar un respaldo .json como entrada del historial ----------
+  const fileHistImport = document.getElementById('fileHistImport');
+  document.getElementById('btnHistImport').addEventListener('click', ()=> fileHistImport.click());
+  fileHistImport.addEventListener('change', (e)=>{
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const data = JSON.parse(reader.result);
+        if(!data || !Array.isArray(data.rows)) throw new Error("formato");
+        const entrada = nuevaEntradaHistorial(data, data.exportadoEl || null);
+        const ok = confirm('Se agregar\u00e1 a tu historial:\n\n' + entrada.titulo + '\n' +
+                           plural(entrada.nGastos,"gasto","gastos") + ', ' +
+                           plural(entrada.nCompras,"compra","compras") + ' de tarjeta, ' +
+                           plural(entrada.nPagos,"pago","pagos") + '.\n\n' +
+                           'Tus datos actuales no se tocan. \u00bfContinuar?');
+        if(ok){
+          historial = historial.concat([entrada]);
+          persistHistorial();
+          renderHistorial();
+          showToast("\uD83D\uDCDA " + entrada.titulo + " \u00b7 agregado a tu historial");
+        }
+      }catch(err){
+        alert("Ese archivo no es un respaldo v\u00e1lido de la app.");
+      }
+      fileHistImport.value = "";
     };
     reader.readAsText(file);
   });
