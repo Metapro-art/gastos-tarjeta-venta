@@ -1261,6 +1261,127 @@
     .pay-form .conv-hint{ position:static; margin-top:6px; white-space:normal; }
     .pay-form{ margin-bottom:0; }
   }
+
+  /* ============ MI PORTAFOLIO (solo admin mientras PORTAFOLIO_PARA_TODOS = false) ============ */
+  /* Con tres pestañas el texto se compacta un poco; con dos (clientes) no cambia nada */
+  .nav-tabs.tres button{ padding:12px 8px; font-size:14px; }
+  @media (max-width:480px){
+    .nav-tabs.tres button{ font-size:12.5px; padding:10px 4px; gap:4px; }
+  }
+  .pf-hero .pf-hero-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .pf-hero .cc-avail{ font-size:30px; margin:8px 0 2px; word-break:break-word; }
+  .pf-hero .pf-total-alt{ font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--text-dim); min-height:18px; }
+  .pf-seg{
+    display:inline-flex; flex:0 0 auto; gap:2px; padding:3px; position:relative; z-index:1;
+    background:rgba(0,0,0,.3); border:1px solid var(--line); border-radius:10px;
+  }
+  .pf-seg button{
+    background:none; border:none; color:var(--text-dim); border-radius:8px; padding:7px 12px;
+    font-family:'Hanken Grotesk',sans-serif; font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  .pf-seg button.active{ background:linear-gradient(180deg,var(--gold),var(--gold-soft)); color:#1a1404; }
+  .pf-kpis{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; position:relative; z-index:1; }
+  .pf-kpi{ background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:12px; padding:11px 13px; min-width:0; }
+  .pf-kpi .k{ font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint); font-weight:600; }
+  .pf-kpi .v{ font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:600; margin-top:5px; word-break:break-word; }
+  .pf-kpi .s{ font-size:12.5px; color:var(--text-dim); margin-top:2px; }
+  .pf-up{ color:var(--emerald) !important; }
+  .pf-down{ color:var(--rose) !important; }
+  .pf-precios{ margin-top:14px; flex-wrap:wrap; position:relative; z-index:1; }
+  .pf-precios.err{ color:var(--gold); }
+  .pf-section{
+    background:var(--surface); border:1px solid var(--line-soft);
+    border-radius:18px; padding:22px; margin-bottom:24px;
+  }
+  .pf-section-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .pf-section h3{ font-family:'Fraunces',serif; font-weight:500; font-size:18px; }
+  .pf-desc{ font-size:13px; color:var(--text-dim); line-height:1.55; margin-bottom:14px; }
+  .pf-list{ display:flex; flex-direction:column; gap:12px; margin-bottom:14px; }
+  .pf-list:empty{ display:none; }
+  .pf-item{ background:var(--ink); border:1px solid var(--line-soft); border-radius:14px; padding:14px; }
+  .pf-item-top{ display:flex; align-items:center; gap:12px; }
+  .pf-sym{
+    flex:0 0 auto; min-width:48px; height:44px; padding:0 7px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:700; letter-spacing:.02em;
+    color:var(--gold); background:rgba(224,179,87,.1); border:1px solid rgba(224,179,87,.28);
+  }
+  .pf-sym.manual{ color:#7aa2f7; background:rgba(122,162,247,.1); border-color:rgba(122,162,247,.3); }
+  .pf-name{ flex:1; min-width:0; }
+  .pf-name .n{ font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pf-name .q{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text-dim); margin-top:2px; word-break:break-all; }
+  .pf-acts{ display:flex; gap:6px; flex:0 0 auto; }
+  .pf-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; margin-top:13px; }
+  .pf-grid > div{ min-width:0; }
+  .pf-grid .k{ font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); font-weight:600; }
+  .pf-grid .v{ font-family:'JetBrains Mono',monospace; font-size:14.5px; font-weight:600; margin-top:3px; word-break:break-word; }
+  .pf-grid .s{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-dim); margin-top:2px; word-break:break-word; }
+  .pf-grid .s.txt{ font-family:'Hanken Grotesk',sans-serif; }
+  .pf-item .cat-row{ margin-top:13px; }
+  .pf-empty{ font-size:13.5px; color:var(--text-faint); line-height:1.6; text-align:center; padding:20px 14px; border:1px dashed var(--line); border-radius:12px; }
+  .pf-nota{ font-size:12.5px; color:var(--text-faint); line-height:1.5; margin-top:-4px; margin-bottom:12px; }
+  .pf-nota:empty{ display:none; }
+  .pf-section .stats{ margin-bottom:0; }
+  .pf-section .stat{ background:var(--ink); }
+  .pf-section .stat .v{ font-size:21px; }
+  /* Modal de activo */
+  .pf-modal{ max-width:500px; }
+  .pf-form{ display:flex; flex-direction:column; gap:14px; margin-bottom:18px; }
+  .pf-fila{ display:grid; grid-template-columns:1fr 112px; gap:10px; align-items:end; }
+  .pf-hint{ font-size:12.5px; color:var(--text-dim); line-height:1.5; }
+  .pf-hint:empty{ display:none; }
+  .pf-hint.err{ color:var(--rose); }
+  .pf-chips{ display:flex; flex-wrap:wrap; gap:7px; }
+  .pf-chip{
+    background:var(--ink); border:1px solid var(--line); color:var(--text); border-radius:999px;
+    padding:7px 12px; font-family:'Hanken Grotesk',sans-serif; font-size:13px; font-weight:600; cursor:pointer;
+    transition:border-color .15s;
+  }
+  .pf-chip b{ color:var(--gold); font-family:'JetBrains Mono',monospace; font-size:11.5px; margin-right:4px; }
+  .pf-chip:hover{ border-color:var(--gold-soft); }
+  .pf-results{ display:flex; flex-direction:column; gap:6px; max-height:250px; overflow-y:auto; }
+  .pf-results:empty{ display:none; }
+  .pf-result{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left; cursor:pointer;
+    background:var(--ink); border:1px solid var(--line-soft); border-radius:10px; padding:10px 12px;
+    color:var(--text); font-family:'Hanken Grotesk',sans-serif; font-size:14px;
+  }
+  .pf-result:hover{ border-color:var(--gold-soft); }
+  .pf-result .sy{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:var(--gold); min-width:54px; }
+  .pf-result .nm{ flex:1; min-width:0; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pf-result .rk{ font-size:11.5px; color:var(--text-faint); white-space:nowrap; }
+  .pf-elegida{
+    display:flex; align-items:center; gap:12px;
+    background:rgba(224,179,87,.08); border:1px solid rgba(224,179,87,.3); border-radius:12px; padding:12px 14px;
+  }
+  .pf-elegida .pf-name .q{ font-family:'Hanken Grotesk',sans-serif; }
+  .pf-id-box{ display:flex; flex-direction:column; gap:9px; background:var(--ink); border:1px solid var(--line-soft); border-radius:12px; padding:13px; }
+  .pf-id-row{ display:flex; gap:8px; }
+  .pf-id-row input{
+    flex:1; min-width:0; background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    padding:11px 12px; color:var(--text); font-family:'JetBrains Mono',monospace; font-size:16px;
+  }
+  .pf-id-row input:focus{ outline:none; border-color:var(--gold-soft); }
+  .pf-mini-btn{
+    flex:0 0 auto; background:rgba(224,179,87,.14); border:1px solid var(--gold-soft); color:var(--gold);
+    border-radius:10px; padding:10px 14px; cursor:pointer;
+    font-family:'Hanken Grotesk',sans-serif; font-size:13px; font-weight:700; white-space:nowrap;
+  }
+  .pf-mini-btn:hover{ background:rgba(224,179,87,.22); }
+  .pf-mini-btn:disabled{ opacity:.5; cursor:wait; }
+  .pf-cancel{
+    width:100%; margin-top:10px; background:none; border:1px solid var(--line); color:var(--text-dim);
+    border-radius:11px; padding:12px; font-weight:600; font-family:'Hanken Grotesk',sans-serif; font-size:14px; cursor:pointer;
+  }
+  .pf-cancel:hover{ border-color:var(--gold-soft); color:var(--gold); }
+  @media (max-width:480px){
+    .pf-section{ padding:16px; }
+    .pf-item{ padding:12px; }
+    .pf-hero .cc-avail{ font-size:26px; }
+    .pf-kpi{ padding:10px 11px; }
+    .pf-kpi .v{ font-size:14.5px; }
+    .pf-fila{ grid-template-columns:1fr 96px; }
+  }
 </style>
 </head>
 <body>
@@ -1401,6 +1522,8 @@
   <nav class="nav-tabs">
     <button id="navGastos" class="active">📊 Gastos del mes</button>
     <button id="navTarjeta">💳 Mi tarjeta de crédito</button>
+    <!-- Oculto por defecto: solo se muestra si portafolioHabilitado() (ver PORTAFOLIO_PARA_TODOS) -->
+    <button id="navPortafolio" style="display:none">📈 Mi portafolio</button>
   </nav>
 
   <!-- ========================= VISTA: GASTOS DEL MES ========================= -->
@@ -1717,6 +1840,78 @@
 
   </div><!-- /viewTarjeta -->
 
+  <!-- ========================= VISTA: MI PORTAFOLIO ========================= -->
+  <div class="view" id="viewPortafolio">
+
+    <div class="credit-card pf-hero">
+      <div class="pf-hero-top">
+        <div class="cc-label">📈 Valor de tu portafolio</div>
+        <div class="pf-seg" role="group" aria-label="Moneda del portafolio">
+          <button type="button" data-pfmon="USD">USD</button>
+          <button type="button" data-pfmon="COP">COP</button>
+        </div>
+      </div>
+      <div class="cc-avail" id="pfTotal">—</div>
+      <div class="pf-total-alt" id="pfTotalAlt"></div>
+      <div class="pf-kpis">
+        <div class="pf-kpi">
+          <div class="k">Ganancia total</div>
+          <div class="v" id="pfGan">—</div>
+          <div class="s" id="pfGanSub">—</div>
+        </div>
+        <div class="pf-kpi">
+          <div class="k">Cambio 24 h</div>
+          <div class="v" id="pfCambio">—</div>
+          <div class="s" id="pfCambioSub">—</div>
+        </div>
+      </div>
+      <div class="trm-meta pf-precios" id="pfPrecios">
+        <span class="dot" id="pfPreciosDot"></span>
+        <span id="pfPreciosTxt">—</span>
+        <button type="button" id="pfRefrescar">actualizar</button>
+      </div>
+    </div>
+
+    <section class="pf-section">
+      <div class="pf-section-head">
+        <h3>🪙 Mis activos</h3>
+      </div>
+      <div class="pf-desc">Cripto con precio automático (CoinGecko) y otros activos —acciones, CDT, efectivo— con el precio que tú pongas.</div>
+      <div class="pf-nota" id="pfNota"></div>
+      <div class="pf-list" id="pfList"></div>
+      <button class="recur-add-btn" id="btnPfAdd">➕ Agregar activo</button>
+    </section>
+
+    <section class="pf-section">
+      <div class="pf-section-head">
+        <h3>🗓️ Tu mes</h3>
+        <button type="button" class="cat-edit-link" id="pfIrGastos">Ver Gastos del mes →</button>
+      </div>
+      <div class="pf-desc">Solo lectura: sale de tu ingreso y tu objetivo en Gastos del mes.</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="k">Ingreso</div>
+          <div class="v" id="pfMesIngreso">—</div>
+          <div class="alt-cur" id="pfMesIngresoAlt"></div>
+          <div class="sub" id="pfMesIngresoSub">—</div>
+        </div>
+        <div class="stat alt">
+          <div class="k">Puedes gastar</div>
+          <div class="v" id="pfMesGastar">—</div>
+          <div class="alt-cur" id="pfMesGastarAlt"></div>
+          <div class="sub" id="pfMesGastarSub">—</div>
+        </div>
+        <div class="stat warn">
+          <div class="k">🔒 No tocar</div>
+          <div class="v" id="pfMesNoTocar">—</div>
+          <div class="alt-cur" id="pfMesNoTocarAlt"></div>
+          <div class="sub" id="pfMesNoTocarSub">—</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /viewPortafolio -->
+
   <div class="actions">
     <p class="hint">💾 Tus datos se guardan solos en tu cuenta y se sincronizan en todos tus dispositivos. Aquí puedes además descargar tu información.</p>
     <div class="action-btns">
@@ -1844,6 +2039,100 @@
     </div>
     <button class="modal-close" id="recurSave">Guardar gasto fijo</button>
     <button id="closeRecur" style="width:100%;margin-top:10px;background:none;border:1px solid var(--line);color:var(--text-dim);border-radius:11px;padding:12px;font-weight:600;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer">Cancelar</button>
+  </div>
+</div>
+
+<!-- ===== Modal: agregar / editar un activo del portafolio ===== -->
+<div class="modal-overlay" id="pfModal">
+  <div class="modal pf-modal">
+    <h3 id="pfModalTitle">📈 Agregar activo</h3>
+    <div class="msub" id="pfModalSub">Elige si es una cripto (precio automático) u otro activo con precio manual.</div>
+    <div class="tabs">
+      <button type="button" data-pftipo="cripto" class="active">🪙 Cripto</button>
+      <button type="button" data-pftipo="manual">✍️ Otro activo</button>
+    </div>
+    <div class="pf-form">
+
+      <!-- Cripto: precio automático desde CoinGecko -->
+      <div id="pfBloqueCripto" class="pf-form" style="margin:0">
+        <div class="pf-elegida" id="pfElegida" style="display:none">
+          <div class="pf-sym" id="pfElegidaSym">—</div>
+          <div class="pf-name">
+            <div class="n" id="pfElegidaNombre">—</div>
+            <div class="q" id="pfElegidaId">—</div>
+          </div>
+          <button type="button" class="pf-mini-btn" id="pfCambiarMoneda">Cambiar</button>
+        </div>
+        <div id="pfBuscador" class="pf-form" style="margin:0">
+          <div class="field">
+            <label for="pfBuscar">Busca la moneda</label>
+            <input type="search" id="pfBuscar" placeholder="Ej: ZEC, Hyperliquid…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          </div>
+          <div class="pf-hint" id="pfBuscarEstado"></div>
+          <div class="pf-results" id="pfResultados"></div>
+          <div class="pf-hint">O elige una de las más comunes:</div>
+          <div class="pf-chips" id="pfComunes"></div>
+          <button type="button" class="cat-edit-link" id="pfIdToggle" style="align-self:flex-start;font-size:12.5px">¿No aparece? Escribe el ID de CoinGecko</button>
+          <div class="pf-id-box" id="pfIdBox" style="display:none">
+            <div class="pf-hint">Es la última parte del enlace de la moneda en coingecko.com. Ejemplo: en <b>coingecko.com/es/monedas/zcash</b> el ID es <b>zcash</b>.</div>
+            <div class="pf-id-row">
+              <input type="text" id="pfIdInput" placeholder="ej: zcash" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" class="pf-mini-btn" id="pfIdUsar">Verificar</button>
+            </div>
+            <div class="pf-hint" id="pfIdEstado"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Otro activo: precio manual -->
+      <div id="pfBloqueManual" class="pf-form" style="margin:0;display:none">
+        <div class="field">
+          <label for="pfNombre">Nombre</label>
+          <input type="text" id="pfNombre" maxlength="40" placeholder="Ej: Acciones Ecopetrol, CDT, efectivo en dólares…" />
+        </div>
+        <div class="field">
+          <label for="pfSimbolo">Símbolo o etiqueta corta <span style="color:var(--text-faint);font-weight:400">(opcional)</span></label>
+          <input type="text" id="pfSimbolo" maxlength="8" placeholder="Ej: ECOPETL" autocapitalize="characters" />
+        </div>
+        <div class="pf-fila">
+          <div class="field">
+            <label for="pfPrecio">Precio por unidad</label>
+            <input type="number" id="pfPrecio" class="num" placeholder="0" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="pfPrecioMoneda">Moneda</label>
+            <select id="pfPrecioMoneda">
+              <option value="COP">COP</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+        </div>
+        <div class="pf-hint" id="pfPrecioConv"></div>
+      </div>
+
+      <!-- Común a los dos tipos -->
+      <div class="field">
+        <label for="pfCantidad" id="pfCantidadLabel">Cantidad</label>
+        <input type="number" id="pfCantidad" class="num" placeholder="Ej: 12.5" step="any" min="0" inputmode="decimal" />
+      </div>
+      <div class="pf-fila">
+        <div class="field">
+          <label for="pfCosto">¿Cuánto pagaste en total? <span style="color:var(--text-faint);font-weight:400">(opcional)</span></label>
+          <input type="number" id="pfCosto" class="num" placeholder="0" step="any" min="0" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="pfCostoMoneda">Moneda</label>
+          <select id="pfCostoMoneda">
+            <option value="USD">USD</option>
+            <option value="COP">COP</option>
+          </select>
+        </div>
+      </div>
+      <div class="pf-hint" id="pfCostoConv"></div>
+      <div class="pf-hint err" id="pfError"></div>
+    </div>
+    <button class="modal-close" id="pfGuardarBtn">Guardar activo</button>
+    <button type="button" class="pf-cancel" id="pfCancelar">Cancelar</button>
   </div>
 </div>
 
@@ -2549,6 +2838,12 @@
   const WHATSAPP    = "573152003303";        // tu WhatsApp con código de país (57 = Colombia)
   const PRIVACY_EMAIL = "metaproecosystem@gmail.com";  // 👈 correo de contacto para temas de datos/privacidad
   const PRECIO      = "$20.000 COP";         // valor del acceso (pago único)
+
+  // 👇 Pestaña "📈 Mi portafolio". Con false SOLO la ve el administrador (ni clientes ni el modo demo).
+  //    ⚠️ Si la cambias a true (para todos), antes actualiza la POLÍTICA DE PRIVACIDAD: hoy no dice
+  //    que la app guarda inversiones/activos del usuario (users/<uid>/portafolio), ni que el navegador
+  //    consulta precios a un tercero (CoinGecko), que ve la IP y las monedas consultadas.
+  const PORTAFOLIO_PARA_TODOS = false;
   // ======================================================================
 
   let db = null, auth = null, currentUser = null, userRef = null, authListRef = null;
@@ -2708,6 +3003,7 @@
     ccRows = []; cupo = null; ccPagos = [];
     catCustom = {}; recurrentes = []; refreshCategorias();
     historial = [];
+    pfIniciarDemo();   // portafolio vacío y solo en memoria (y la pestaña solo si PORTAFOLIO_PARA_TODOS)
     document.getElementById('demoPrice').style.display = "";
     document.getElementById('userbar').style.display = "none";
     document.getElementById('adminPanel').style.display = "none";
@@ -2755,6 +3051,8 @@
       render(); renderCC(); if(typeof renderRecurrentes==='function') renderRecurrentes();
       if(typeof renderHistorial === 'function') renderHistorial();
     });
+    // Portafolio: rama y listener propios en users/<uid>/portafolio (solo si está habilitado para este usuario)
+    pfConectar(user);
 
     showOnly(appWrap);
     renderTrm(); render(); renderCC(); renderRecurrentes(); fetchTRM();
@@ -2785,7 +3083,7 @@
     auth.onAuthStateChanged(user=>{
       resolviendoLogin = false;
       if(demoMode) return; // si está probando, no lo sacamos
-      if(!user){ showOnly(gateWelcome); return; }
+      if(!user){ pfDesconectar(); showOnly(gateWelcome); return; }   // cerró sesión: soltar el listener del portafolio
       showOnly(gateLoading);
       checkAuthorized(user).then(ok=>{
         if(ok) startApp(user); else showActivate('login', user.email);
@@ -4031,23 +4329,36 @@
   }
 
   // ============================================================
-  //   NAVEGACIÓN ENTRE VISTAS (Gastos / Tarjeta)
+  //   NAVEGACIÓN ENTRE VISTAS (Gastos / Tarjeta / Portafolio)
   // ============================================================
   const viewGastos  = document.getElementById('viewGastos');
   const viewTarjeta = document.getElementById('viewTarjeta');
+  const viewPortafolio = document.getElementById('viewPortafolio');
   const navGastos   = document.getElementById('navGastos');
   const navTarjeta  = document.getElementById('navTarjeta');
+  const navPortafolio = document.getElementById('navPortafolio');
+  const accionesEl  = document.querySelector('.actions');   // exportar / importar / borrar todo
+  const VISTAS = {
+    gastos:     { view: viewGastos,     nav: navGastos },
+    tarjeta:    { view: viewTarjeta,    nav: navTarjeta },
+    portafolio: { view: viewPortafolio, nav: navPortafolio }
+  };
 
   function switchView(which){
-    const tarjeta = which === 'tarjeta';
-    viewGastos.classList.toggle('active', !tarjeta);
-    viewTarjeta.classList.toggle('active', tarjeta);
-    navGastos.classList.toggle('active', !tarjeta);
-    navTarjeta.classList.toggle('active', tarjeta);
+    // Cualquier otro valor (o el portafolio sin permiso) cae en Gastos, como antes
+    if(!VISTAS[which] || (which === 'portafolio' && !portafolioHabilitado())) which = 'gastos';
+    Object.keys(VISTAS).forEach(k=>{
+      VISTAS[k].view.classList.toggle('active', k === which);
+      VISTAS[k].nav.classList.toggle('active', k === which);
+    });
+    // Exportar/borrar son de los gastos: no se muestran con el portafolio abierto
+    accionesEl.style.display = (which === 'portafolio') ? 'none' : '';
     window.scrollTo({ top:0, behavior:'smooth' });
+    if(which === 'portafolio') pfAlAbrir(); else pfAlCerrar();
   }
   navGastos.addEventListener('click', ()=> switchView('gastos'));
   navTarjeta.addEventListener('click', ()=> switchView('tarjeta'));
+  navPortafolio.addEventListener('click', ()=> switchView('portafolio'));
 
   // ============================================================
   //   VISTA TARJETA DE CRÉDITO
@@ -4497,6 +4808,833 @@
     visibleCcRows = PAGE; renderCC();
     document.querySelector('#viewTarjeta .table-card').scrollIntoView({ behavior:'smooth', block:'start' });
   });
+
+  // ======================================================================
+  //  MI PORTAFOLIO
+  //  Cripto con precio automático (CoinGecko) y otros activos con precio manual.
+  //  Vive en su propia rama users/<uid>/portafolio = { activos:{ <id>:{...} }, moneda }
+  //  con su propio listener; cloudWrite() no la toca (usa update() con llaves fijas).
+  //  Copia local por uid para que cargue al instante. En demo: vacío y solo en memoria.
+  // ======================================================================
+  const CG_API = "https://api.coingecko.com/api/v3";
+  const KEY_PF_LOCAL   = "gastos_app_portafolio_v1_";  // + uid
+  const KEY_PF_PRECIOS = "gastos_app_pf_precios_v1";    // últimos precios { cgId:{ usd, ch24, ts } }
+  const PF_AUTO_MS  = 5 * 60 * 1000;  // automático: como máximo cada 5 min (la API sin llave limita por IP)
+  const PF_ABRIR_MS = 60 * 1000;      // al abrir la pestaña: no repetir si se consultó hace menos de 1 min
+  const PF_BOTON_MS = 10 * 1000;      // botón "actualizar": evita ráfagas de toques
+  // Monedas comunes (IDs de CoinGecko verificados con una llamada real a /simple/price)
+  const PF_COMUNES = [
+    { id:"bitcoin",     symbol:"BTC",  name:"Bitcoin" },
+    { id:"ethereum",    symbol:"ETH",  name:"Ethereum" },
+    { id:"solana",      symbol:"SOL",  name:"Solana" },
+    { id:"zcash",       symbol:"ZEC",  name:"Zcash" },
+    { id:"hyperliquid", symbol:"HYPE", name:"Hyperliquid" },
+    { id:"tether",      symbol:"USDT", name:"Tether" },
+    { id:"usd-coin",    symbol:"USDC", name:"USDC" },
+    { id:"binancecoin", symbol:"BNB",  name:"BNB" },
+    { id:"ripple",      symbol:"XRP",  name:"XRP" },
+    { id:"cardano",     symbol:"ADA",  name:"Cardano" },
+    { id:"dogecoin",    symbol:"DOGE", name:"Dogecoin" },
+    { id:"tron",        symbol:"TRX",  name:"TRON" },
+    { id:"chainlink",   symbol:"LINK", name:"Chainlink" },
+    { id:"litecoin",    symbol:"LTC",  name:"Litecoin" }
+  ];
+
+  const pfVacio = () => ({ activos:{}, moneda:"USD" });
+  let portafolio = pfVacio();
+  let pfRef = null, pfUid = null, pfOnValue = null;   // rama, dueño y callback del listener
+  // true cuando ya llegó el primer dato de la nube. Antes de eso no se edita: como se guarda con
+  // set(), escribir con la copia local vacía (dispositivo nuevo) pisaría el portafolio de la nube.
+  let pfListo = false;
+  let pfPrecios = pfCargarPrecios();
+  const pfEstado = { cargando:false, error:null, ultimoIntento:0, pendiente:false };
+  let pfTimer = null;
+  const pfCoinsVistos = {};   // id → {id, symbol, name} de la lista fija y de las búsquedas
+  PF_COMUNES.forEach(c => pfCoinsVistos[c.id] = c);
+
+  function pfCargarPrecios(){
+    const p = load(KEY_PF_PRECIOS, {});
+    return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+  }
+  function pfGuardarPrecios(){
+    if(demoMode) return;   // en demo no se guarda nada
+    // Solo se conservan las monedas del portafolio (y lo consultado en la última hora)
+    const vigentes = new Set(pfIdsCripto());
+    const hace1h = Date.now() - 3600000;
+    Object.keys(pfPrecios).forEach(id=>{
+      if(!vigentes.has(id) && !(pfPrecios[id] && pfPrecios[id].ts > hace1h)) delete pfPrecios[id];
+    });
+    save(KEY_PF_PRECIOS, pfPrecios);
+  }
+
+  // ¿Este usuario ve la pestaña? Con PORTAFOLIO_PARA_TODOS = false: solo el admin (nunca el demo).
+  function portafolioHabilitado(){
+    if(PORTAFOLIO_PARA_TODOS) return true;
+    return !demoMode && !!currentUser && isAdminEmail(currentUser.email);
+  }
+  // Muestra u oculta la pestaña; si estaba abierta y ya no aplica (otro usuario), vuelve a Gastos.
+  function pfAplicarVisibilidad(){
+    const ok = portafolioHabilitado();
+    navPortafolio.style.display = ok ? "" : "none";
+    navPortafolio.parentElement.classList.toggle('tres', ok);
+    if(!ok && viewPortafolio.classList.contains('active')) switchView('gastos');
+  }
+
+  // ---------- Datos ----------
+  function pfNum(v){ const n = (typeof v === 'number') ? v : parseFloat(v); return isFinite(n) ? n : null; }
+  // Lo que llega de Firebase o de localStorage, siempre con la misma forma
+  function pfNormalizar(v){
+    const out = pfVacio();
+    if(!v || typeof v !== 'object') return out;
+    if(v.moneda === 'COP' || v.moneda === 'USD') out.moneda = v.moneda;
+    const a = (v.activos && typeof v.activos === 'object') ? v.activos : {};
+    Object.keys(a).forEach(k=>{
+      const x = a[k];
+      if(!x || typeof x !== 'object') return;
+      if(x.tipo !== 'cripto' && x.tipo !== 'manual') return;
+      if(x.tipo === 'cripto' && !x.cgId) return;
+      const act = Object.assign({}, x, { id:k, cantidad: pfNum(x.cantidad) || 0 });
+      if(act.tipo === 'manual') act.precio = pfNum(x.precio);
+      if(act.costo && typeof act.costo === 'object'){
+        act.costo = Object.assign({}, act.costo, { monto:pfNum(act.costo.monto), usd:pfNum(act.costo.usd), cop:pfNum(act.costo.cop), trm:pfNum(act.costo.trm) });
+        if(act.costo.usd == null || act.costo.cop == null) delete act.costo;
+      } else delete act.costo;
+      out.activos[k] = act;
+    });
+    return out;
+  }
+  // Firebase no acepta undefined ni NaN: se quitan (y los null, que en Firebase equivalen a borrar)
+  function pfLimpio(o){
+    if(Array.isArray(o)) return o.map(pfLimpio);
+    if(o && typeof o === 'object'){
+      const r = {};
+      Object.keys(o).forEach(k=>{
+        const v = o[k];
+        if(v === undefined || v === null) return;
+        if(typeof v === 'number' && !isFinite(v)) return;
+        r[k] = pfLimpio(v);
+      });
+      return r;
+    }
+    return o;
+  }
+  function pfGuardar(){
+    if(demoMode || !pfUid) return;   // demo: solo en memoria
+    const datos = pfLimpio({ activos: portafolio.activos, moneda: portafolio.moneda });
+    save(KEY_PF_LOCAL + pfUid, datos);
+    if(!pfRef) return;
+    pfRef.set(datos).catch(err=>{
+      console.warn("Error guardando el portafolio:", err);
+      const denegado = /permission/i.test(String((err && (err.code || err.message)) || ""));
+      showToast(denegado ? "⚠️ Firebase rechazó guardar el portafolio (PERMISSION_DENIED)" : "⚠️ No se pudo guardar el portafolio en la nube");
+    });
+  }
+
+  // ---------- Listener propio (se engancha en startApp y se suelta al cerrar sesión) ----------
+  function pfConectar(user){
+    pfDesconectar();
+    pfAplicarVisibilidad();
+    if(!portafolioHabilitado() || !userRef || !user) return;   // clientes: ni listener ni lecturas
+    const uid = user.uid;
+    pfUid = uid;
+    portafolio = pfNormalizar(load(KEY_PF_LOCAL + uid, null));   // copia local: carga al instante
+    renderPortafolio();
+    pfRef = userRef.child('portafolio');
+    pfOnValue = pfRef.on('value', snap=>{
+      if(pfUid !== uid) return;
+      pfListo = true;
+      portafolio = pfNormalizar(snap.val());
+      save(KEY_PF_LOCAL + uid, pfLimpio({ activos: portafolio.activos, moneda: portafolio.moneda }));
+      renderPortafolio();
+      // Una cripto nueva (p. ej. agregada desde otro dispositivo) sin precio guardado: buscarlo
+      if(pfVistaActiva() && pfIdsCripto().some(id => !pfPrecios[id])) pfActualizarPrecios('nuevo');
+    }, err=>{
+      console.warn("Listener del portafolio cancelado:", err);
+      // Al cerrar sesión Firebase cancela el listener: eso no es un error que mostrar
+      if(pfUid === uid && auth && auth.currentUser){
+        const denegado = /permission/i.test(String((err && (err.code || err.message)) || ""));
+        showToast("⚠️ No se pudo leer el portafolio de la nube" + (denegado ? " (PERMISSION_DENIED)" : ""));
+      }
+    });
+  }
+  function pfDesconectar(){
+    if(pfRef && pfOnValue) pfRef.off('value', pfOnValue);
+    pfRef = null; pfUid = null; pfOnValue = null; pfListo = false;
+    portafolio = pfVacio();
+    pfAlCerrar();
+    pfCerrarModal();
+  }
+  // Con listener (sesión real) solo se edita cuando ya llegó lo que hay en la nube
+  function pfPuedeEditar(){
+    if(pfRef && !pfListo){ showToast("⏳ Cargando tu portafolio de la nube… intenta en un momento"); return false; }
+    return true;
+  }
+  function pfIniciarDemo(){
+    pfDesconectar();          // sin listener ni copia local: vacío y solo en memoria
+    pfAplicarVisibilidad();
+    renderPortafolio();
+  }
+
+  // ---------- Pestaña abierta / cerrada ----------
+  function pfVistaActiva(){
+    return viewPortafolio.classList.contains('active') && !appWrap.classList.contains('app-hidden')
+        && document.visibilityState === 'visible';
+  }
+  function pfAlAbrir(){
+    renderPortafolio();
+    pfActualizarPrecios('abrir');
+    if(!pfTimer) pfTimer = setInterval(pfTick, 20000);
+  }
+  function pfAlCerrar(){
+    if(pfTimer){ clearInterval(pfTimer); pfTimer = null; }
+  }
+  // Cada 20 s con la pestaña abierta y visible: refresca "hace X min" y, si ya toca, los precios
+  function pfTick(){
+    if(!pfVistaActiva()) return;
+    renderPortafolio();
+    pfActualizarPrecios('auto');
+  }
+  document.addEventListener('visibilitychange', ()=>{ if(pfTimer && pfVistaActiva()) pfTick(); });
+
+  // ---------- Precios (una sola llamada para todas las cripto) ----------
+  function pfIdsCripto(){
+    const s = new Set();
+    Object.keys(portafolio.activos).forEach(k=>{
+      const a = portafolio.activos[k];
+      if(a && a.tipo === 'cripto' && a.cgId) s.add(a.cgId);
+    });
+    return Array.from(s);
+  }
+  // motivo: 'abrir' | 'auto' | 'boton' | 'nuevo'
+  async function pfActualizarPrecios(motivo){
+    const ids = pfIdsCripto();
+    if(!ids.length){ pfEstado.error = null; pfRenderPrecios(); return; }
+    if(pfEstado.cargando){ if(motivo === 'nuevo' || motivo === 'boton') pfEstado.pendiente = true; return; }
+    const desde = Date.now() - pfEstado.ultimoIntento;
+    const falta = ids.some(id => !pfPrecios[id]);
+    // Para abrir/auto también cuenta la hora de los precios guardados (p. ej. tras recargar la página)
+    const desdeGuardados = falta ? Infinity : Date.now() - Math.min.apply(null, ids.map(id => pfPrecios[id].ts || 0));
+    const desdeAlgo = Math.min(desde, desdeGuardados);
+    if(motivo === 'auto'  && desdeAlgo < PF_AUTO_MS) return;
+    if(motivo === 'abrir' && desdeAlgo < PF_ABRIR_MS && !falta) return;
+    if(motivo === 'boton' && desde < PF_BOTON_MS){ showToast("Espera unos segundos para volver a consultar"); return; }
+    if(navigator.onLine === false){ pfEstado.error = 'offline'; pfRenderPrecios(); return; }
+
+    pfEstado.cargando = true;
+    pfEstado.ultimoIntento = Date.now();
+    pfRenderPrecios();
+    const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    const corte = setTimeout(()=>{ if(ctrl) ctrl.abort(); }, 15000);
+    try{
+      const url = CG_API + "/simple/price?ids=" + ids.map(id => encodeURIComponent(id)).join(",") +
+                  "&vs_currencies=usd&include_24hr_change=true";
+      const res = await fetch(url, { headers:{ "Accept":"application/json" }, signal: ctrl ? ctrl.signal : undefined });
+      if(!res.ok) throw new Error(res.status === 429 ? "limite" : "HTTP " + res.status);
+      const data = await res.json();
+      const ts = Date.now();
+      ids.forEach(id=>{
+        const p = data && data[id];
+        if(p && typeof p.usd === 'number' && isFinite(p.usd)){
+          const ch = p.usd_24h_change;
+          pfPrecios[id] = { usd:p.usd, ch24:(typeof ch === 'number' && isFinite(ch)) ? ch : null, ts };
+        }
+      });
+      pfGuardarPrecios();
+      pfEstado.error = null;
+    }catch(e){
+      console.warn("Precios de CoinGecko:", e);
+      pfEstado.error = (navigator.onLine === false) ? 'offline' : (e && e.message === 'limite') ? 'limite' : 'red';
+    }finally{
+      clearTimeout(corte);
+      pfEstado.cargando = false;
+      renderPortafolio();
+      if(pfEstado.pendiente){ pfEstado.pendiente = false; pfActualizarPrecios('nuevo'); }
+    }
+  }
+  function pfHace(ms){
+    const min = Math.floor(ms / 60000);
+    if(min < 1) return "hace un momento";
+    if(min < 60) return "hace " + min + " min";
+    const h = Math.floor(min / 60);
+    if(h < 24) return "hace " + h + " h";
+    const d = Math.floor(h / 24);
+    return "hace " + d + (d === 1 ? " día" : " días");
+  }
+  function pfRenderPrecios(){
+    const box = document.getElementById('pfPrecios');
+    const dot = document.getElementById('pfPreciosDot');
+    const txt = document.getElementById('pfPreciosTxt');
+    const btn = document.getElementById('pfRefrescar');
+    const ids = pfIdsCripto();
+    box.classList.remove('err');
+    btn.style.display = ids.length ? "" : "none";
+    if(!ids.length){ dot.className = "dot"; txt.textContent = "Sin cripto: los precios manuales los pones tú"; return; }
+    // La edad que se muestra es la del precio más viejo de tus cripto
+    const tss = ids.map(id => pfPrecios[id] && pfPrecios[id].ts).filter(Boolean);
+    const edad = tss.length ? Date.now() - Math.min.apply(null, tss) : null;
+    const faltan = ids.length - tss.length;
+    if(pfEstado.cargando){ dot.className = "dot"; txt.textContent = "Actualizando precios…"; return; }
+    if(pfEstado.error){
+      dot.className = "dot err"; box.classList.add('err');
+      const motivo = pfEstado.error === 'offline' ? "Sin internet"
+                   : pfEstado.error === 'limite' ? "CoinGecko pidió esperar (límite de consultas)"
+                   : "CoinGecko no respondió";
+      txt.textContent = motivo + (edad != null ? " · precios de " + pfHace(edad) : " · aún no hay precios guardados");
+      return;
+    }
+    dot.className = (edad != null && edad < 10 * 60000) ? "dot live" : "dot";
+    txt.textContent = (edad != null ? "Precios de CoinGecko · " + pfHace(edad) : "Aún no hay precios")
+                    + (faltan ? " · " + faltan + (faltan === 1 ? " moneda sin precio" : " monedas sin precio") : "");
+  }
+
+  // ---------- Formatos ----------
+  const pfFmtUsdChico = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumSignificantDigits:4 });
+  const pfFmtCopChico = new Intl.NumberFormat('es-CO', { style:'currency', currency:'COP', maximumSignificantDigits:4 });
+  const pfFmtCant = new Intl.NumberFormat('es-CO', { maximumFractionDigits:8 });
+  function pfFmt(v, m){ return m === "USD" ? fmtUSD.format(v) : fmtCOP.format(v); }
+  // Precios por unidad: los muy pequeños (PEPE, DOGE en pesos…) con cifras significativas
+  function pfFmtPrecio(v, m){
+    if(v == null) return "—";
+    if(m === "USD") return Math.abs(v) >= 1 ? fmtUSD.format(v) : pfFmtUsdChico.format(v);
+    return Math.abs(v) >= 100 ? fmtCOP.format(v) : pfFmtCopChico.format(v);
+  }
+  function pfSigno(v){ return v > 0 ? "+" : v < 0 ? "−" : ""; }
+  function pfFmtDelta(v, m){
+    if(Math.abs(v) < (m === "USD" ? 0.005 : 0.5)) v = 0;   // sin "−$0.00"
+    return pfSigno(v) + pfFmt(Math.abs(v), m);
+  }
+  function pfFmtPct(v){
+    const d = Math.abs(v) < 10 ? 2 : 1;
+    const txt = Math.abs(v).toLocaleString('es-CO', { minimumFractionDigits:d, maximumFractionDigits:d });
+    return (Number(txt.replace(/\./g,'').replace(',','.')) === 0 ? "" : pfSigno(v)) + txt + "%";
+  }
+  function pfClase(v){ return v > 0 ? "pf-up" : v < 0 ? "pf-down" : ""; }
+  // "2 dic" (o "2 dic 2025" si es de otro año): corto para que quepa en el celular
+  function pfFechaCorta(ts){
+    try{
+      const d = new Date(ts);
+      const opts = { day:'numeric', month:'short' };
+      if(d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+      return d.toLocaleDateString('es-CO', opts).replace(/\./g, '');
+    }catch(e){ return ""; }
+  }
+  function pfSimbolo(a){
+    const s = String(a.simbolo || "").trim();
+    if(s) return s.toUpperCase().slice(0, 8);
+    return (String(a.nombre || "").trim().split(/\s+/)[0] || "?").slice(0, 4).toUpperCase();
+  }
+
+  // ---------- Valor de un activo en la moneda elegida ----------
+  function pfValuar(a, m){
+    const t = trm.value || 0;
+    let pUsd = null, pCop = null, ch24 = null, tienePrecio = false;
+    if(a.tipo === 'cripto'){
+      const p = pfPrecios[a.cgId];
+      if(p && typeof p.usd === 'number'){
+        tienePrecio = true; pUsd = p.usd;
+        ch24 = (typeof p.ch24 === 'number') ? p.ch24 : null;
+        if(t) pCop = p.usd * t;
+      }
+    } else if(typeof a.precio === 'number'){
+      tienePrecio = true;
+      if(a.precioMoneda === 'USD'){ pUsd = a.precio; if(t) pCop = a.precio * t; }
+      else { pCop = a.precio; if(t) pUsd = a.precio / t; }
+    }
+    const precio = (m === 'USD') ? pUsd : pCop;
+    const valor = (precio != null) ? precio * (a.cantidad || 0) : null;
+    // El costo quedó guardado en las dos monedas el día que se registró: en COP, la ganancia
+    // incluye lo que se movió el dólar desde entonces.
+    const costo = a.costo ? (m === 'USD' ? a.costo.usd : a.costo.cop) : null;
+    const gan = (valor != null && costo != null) ? valor - costo : null;
+    const ganPct = (gan != null && costo > 0) ? gan / costo * 100 : null;
+    // Cambio en 24 h: solo cripto, con el % de CoinGecko (en COP se aplica sobre la TRM de hoy)
+    const d24 = (valor != null && ch24 != null && ch24 > -100) ? valor - valor / (1 + ch24 / 100) : null;
+    return { precio, valor, costo, gan, ganPct, ch24, d24, tienePrecio, faltaTrm: tienePrecio && precio == null };
+  }
+
+  // ---------- Render ----------
+  function renderPortafolio(){
+    const m = portafolio.moneda === "COP" ? "COP" : "USD";
+    document.querySelectorAll('[data-pfmon]').forEach(b=>{
+      const on = b.dataset.pfmon === m;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    const lista = Object.keys(portafolio.activos).map(k => {
+      const a = portafolio.activos[k];
+      return { a, v: pfValuar(a, m) };
+    });
+    let total = 0, costoTot = 0, ganTot = 0, d24 = 0;
+    let conCosto = 0, sinCosto = 0, sinPrecio = 0, sinTrm = 0, con24 = false, hayManual = false;
+    lista.forEach(({a, v})=>{
+      if(a.tipo === 'manual') hayManual = true;
+      if(v.valor == null){ if(v.faltaTrm) sinTrm++; else sinPrecio++; return; }
+      total += v.valor;
+      if(v.costo != null){ costoTot += v.costo; ganTot += v.gan; conCosto++; } else sinCosto++;
+      if(v.d24 != null){ d24 += v.d24; con24 = true; }
+    });
+
+    // Valor total (y la otra moneda debajo, como en el resto de la app)
+    document.getElementById('pfTotal').textContent = pfFmt(total, m);
+    setAltCur('pfTotalAlt', lista.length ? total : null, m);
+
+    // Ganancia o pérdida total (solo de los activos con lo pagado registrado)
+    const ganEl = document.getElementById('pfGan'), ganSub = document.getElementById('pfGanSub');
+    if(conCosto){
+      ganEl.textContent = pfFmtDelta(ganTot, m);
+      ganEl.className = "v " + pfClase(ganTot);
+      ganSub.textContent = (costoTot > 0 ? pfFmtPct(ganTot / costoTot * 100) + " · " : "") + "pagaste " + pfFmt(costoTot, m);
+      ganSub.className = "s";
+    } else {
+      ganEl.textContent = "—"; ganEl.className = "v";
+      ganSub.textContent = lista.length ? "agrega cuánto pagaste" : "sin activos todavía";
+      ganSub.className = "s";
+    }
+
+    // Cambio en 24 h (sobre el valor de hace 24 h)
+    const camEl = document.getElementById('pfCambio'), camSub = document.getElementById('pfCambioSub');
+    if(con24){
+      const base = total - d24;
+      camEl.textContent = pfFmtDelta(d24, m);
+      camEl.className = "v " + pfClase(d24);
+      camSub.textContent = (base > 0 ? pfFmtPct(d24 / base * 100) : "—") + (hayManual ? " · solo cripto" : "");
+      camSub.className = "s " + pfClase(d24);
+    } else {
+      camEl.textContent = "—"; camEl.className = "v";
+      camSub.textContent = lista.length ? "sin datos de 24 h" : "—";
+      camSub.className = "s";
+    }
+    pfRenderPrecios();
+
+    // Avisos bajo el título de activos
+    const notas = [];
+    if(sinPrecio) notas.push(sinPrecio === 1 ? "1 activo aún no tiene precio y no suma al total." : sinPrecio + " activos aún no tienen precio y no suman al total.");
+    if(sinTrm) notas.push("Sin TRM no se pueden convertir " + (sinTrm === 1 ? "1 activo" : sinTrm + " activos") + ": usa “editar” en la tarjeta de la TRM.");
+    if(conCosto && sinCosto) notas.push((sinCosto === 1 ? "1 activo no tiene" : sinCosto + " activos no tienen") + " lo pagado registrado y no cuenta" + (sinCosto === 1 ? "" : "n") + " en la ganancia.");
+    document.getElementById('pfNota').textContent = notas.join(" ");
+
+    // Lista de activos (de mayor a menor valor; los sin precio al final)
+    const cont = document.getElementById('pfList');
+    if(!lista.length){
+      cont.innerHTML = '<div class="pf-empty">Aún no tienes activos.<br>Agrega tu primera cripto o inversión con el botón de abajo.</div>';
+    } else {
+      lista.sort((x,y)=> ((y.v.valor != null ? y.v.valor : -1) - (x.v.valor != null ? x.v.valor : -1))
+                         || String(x.a.nombre || "").localeCompare(String(y.a.nombre || "")));
+      cont.innerHTML = lista.map(({a, v}) => pfItemHtml(a, v, m, total)).join("");
+    }
+
+    pfRenderMes();
+  }
+
+  function pfItemHtml(a, v, m, total){
+    const sym = pfSimbolo(a);
+    const id = escapeHtml(a.id);
+    let precioSub;
+    if(a.tipo === 'cripto'){
+      precioSub = (v.ch24 != null)
+        ? `<div class="s ${pfClase(v.ch24)}">${v.ch24 > 0 ? "▲ " : v.ch24 < 0 ? "▼ " : ""}${pfFmtPct(v.ch24)} · 24 h</div>`
+        : `<div class="s txt">${v.tienePrecio ? "sin dato de 24 h" : "sin precio todavía"}</div>`;
+    } else {
+      precioSub = `<div class="s txt">precio manual${a.precioFecha ? " · " + escapeHtml(pfFechaCorta(a.precioFecha)) : ""}</div>`;
+    }
+    const t = trm.value || 0;
+    const valorAlt = (v.valor != null && t) ? "≈ " + (m === "USD" ? fmtCOP.format(v.valor * t) : fmtUSD.format(v.valor / t)) : "";
+    const costoSub = a.costo
+      ? (a.costo.trm ? "con TRM " + fmtNum.format(a.costo.trm) : "")
+      : "no registrado";
+    const ganTxt = (v.gan != null) ? pfFmtDelta(v.gan, m) : "—";
+    const ganSub = (v.gan != null) ? (v.ganPct != null ? pfFmtPct(v.ganPct) : "") : (a.costo ? "" : "agrega lo pagado");
+    const cls = (v.gan != null) ? pfClase(v.gan) : "";
+    const pct = (v.valor != null && total > 0) ? (v.valor / total) * 100 : 0;
+    const pctTxt = pct.toLocaleString('es-CO', { maximumFractionDigits: (pct > 0 && pct < 10) ? 1 : 0 });
+    return `<div class="pf-item">
+      <div class="pf-item-top">
+        <div class="pf-sym${a.tipo === 'manual' ? ' manual' : ''}">${escapeHtml(sym)}</div>
+        <div class="pf-name">
+          <div class="n">${escapeHtml(a.nombre || sym)}</div>
+          <div class="q">${escapeHtml(pfFmtCant.format(a.cantidad || 0) + " " + sym)}</div>
+        </div>
+        <div class="pf-acts">
+          <button class="edit" title="Editar" data-pfedit="${id}">✎</button>
+          <button class="del" title="Eliminar" data-pfdel="${id}">✕</button>
+        </div>
+      </div>
+      <div class="pf-grid">
+        <div><div class="k">Precio</div><div class="v">${pfFmtPrecio(v.precio, m)}</div>${precioSub}</div>
+        <div><div class="k">Valor</div><div class="v">${v.valor != null ? pfFmt(v.valor, m) : "—"}</div><div class="s">${valorAlt}</div></div>
+        <div><div class="k">Pagaste</div><div class="v">${v.costo != null ? pfFmt(v.costo, m) : "—"}</div><div class="s txt">${costoSub}</div></div>
+        <div><div class="k">Ganancia</div><div class="v ${cls}">${ganTxt}</div><div class="s ${cls}">${ganSub}</div></div>
+      </div>
+      <div class="cat-row">
+        <div class="cat-top"><span class="cat-name">Del portafolio</span><span class="cat-amt">${pctTxt}%</span></div>
+        <div class="cat-bar-bg"><div class="cat-bar" style="width:${pct.toFixed(2)}%;background:${a.tipo === 'manual' ? '#7aa2f7' : 'var(--gold)'}"></div></div>
+      </div>
+    </div>`;
+  }
+
+  // "Tu mes": solo lectura, en la moneda del presupuesto (budget.moneda)
+  function pfRenderMes(){
+    const mon = budget.moneda || "COP";
+    const fmtMon = (v) => mon === "USD" ? fmtUSD.format(v) : fmtCOP.format(v);
+    // Mismo cálculo de "gastado" que render()
+    const amt = (r) => mon === "USD" ? (r.usd != null ? r.usd : (r.trm ? r.cop/r.trm : 0))
+                                     : (r.cop != null ? r.cop : 0);
+    const gastado = rows.reduce((s,r)=> s + amt(r), 0);
+    const ing = budget.ingreso, obj = budget.objetivo;
+    const pinta = (id, valor, clase, sub)=>{
+      const el = document.getElementById(id);
+      el.textContent = (valor == null) ? "—" : fmtMon(valor);
+      el.className = "v " + (valor == null ? "" : clase);
+      setAltCur(id + "Alt", valor, mon);
+      document.getElementById(id + "Sub").textContent = sub;
+    };
+    // Ingreso = budget.ingreso
+    if(ing) pinta('pfMesIngreso', ing, "cop", "tu ingreso del mes");
+    else    pinta('pfMesIngreso', null, "", "defínelo en Gastos del mes");
+    // Puedes gastar = objetivo − gastado
+    if(obj){
+      const r = obj - gastado;
+      pinta('pfMesGastar', r, r < 0 ? "red" : "green",
+        r < 0 ? "te pasaste del objetivo de " + fmtMon(obj)
+              : "de tu objetivo de " + fmtMon(obj) + " · llevas " + fmtMon(gastado));
+    } else pinta('pfMesGastar', null, "", "define tu objetivo en Gastos del mes");
+    // No tocar = ingreso − objetivo
+    if(ing && obj){
+      const n = ing - obj;
+      pinta('pfMesNoTocar', n, n < 0 ? "red" : "amber",
+        n < 0 ? "tu objetivo de gasto supera tu ingreso" : "ingreso − objetivo: lo que no se gasta");
+    } else pinta('pfMesNoTocar', null, "", "necesita ingreso y objetivo");
+  }
+
+  // ---------- Acciones de la vista ----------
+  document.querySelectorAll('[data-pfmon]').forEach(b=> b.addEventListener('click', ()=>{
+    const m = b.dataset.pfmon === 'COP' ? 'COP' : 'USD';
+    if(portafolio.moneda === m || !pfPuedeEditar()) return;
+    portafolio.moneda = m;
+    pfGuardar(); renderPortafolio();
+  }));
+  document.getElementById('pfRefrescar').addEventListener('click', ()=> pfActualizarPrecios('boton'));
+  document.getElementById('btnPfAdd').addEventListener('click', ()=> pfAbrirModal(null));
+  document.getElementById('pfIrGastos').addEventListener('click', ()=> switchView('gastos'));
+  document.getElementById('pfList').addEventListener('click', (e)=>{
+    const ed = e.target.closest('[data-pfedit]');
+    if(ed){ pfAbrirModal(ed.dataset.pfedit); return; }
+    const del = e.target.closest('[data-pfdel]');
+    if(del) pfBorrar(del.dataset.pfdel);
+  });
+
+  function pfBorrar(id){
+    const a = portafolio.activos[id];
+    if(!a || !pfPuedeEditar()) return;
+    if(!confirm('¿Eliminar “' + (a.nombre || pfSimbolo(a)) + '” de tu portafolio?\n\nNo se puede deshacer.')) return;
+    delete portafolio.activos[id];
+    pfGuardar(); renderPortafolio();
+    showToast("🗑️ Activo eliminado del portafolio");
+  }
+
+  // ---------- Modal: agregar / editar ----------
+  const pfModal = document.getElementById('pfModal');
+  const $pf = (id) => document.getElementById(id);
+  const pfForm = { editId:null, tipo:'cripto', coin:null };   // coin = { id, symbol, name }
+  let pfBusqCtrl = null, pfBusqTimer = null;
+  const pfBusqCache = {};   // consulta → resultados, para no repetir llamadas a la API
+
+  function pfSetTipo(tipo){
+    pfForm.tipo = (tipo === 'manual') ? 'manual' : 'cripto';
+    pfModal.querySelectorAll('[data-pftipo]').forEach(b=> b.classList.toggle('active', b.dataset.pftipo === pfForm.tipo));
+    $pf('pfBloqueCripto').style.display = pfForm.tipo === 'cripto' ? '' : 'none';
+    $pf('pfBloqueManual').style.display = pfForm.tipo === 'manual' ? '' : 'none';
+    pfActualizarLabelCantidad();
+    $pf('pfError').textContent = '';
+  }
+  function pfSetCoin(coin){
+    pfForm.coin = (coin && coin.id) ? coin : null;
+    $pf('pfElegida').style.display = pfForm.coin ? '' : 'none';
+    $pf('pfBuscador').style.display = pfForm.coin ? 'none' : '';
+    if(pfForm.coin){
+      $pf('pfElegidaSym').textContent = String(pfForm.coin.symbol || '?').toUpperCase().slice(0, 8);
+      $pf('pfElegidaNombre').textContent = pfForm.coin.name || pfForm.coin.id;
+      $pf('pfElegidaId').textContent = 'ID de CoinGecko: ' + pfForm.coin.id;
+    }
+    pfActualizarLabelCantidad();
+    $pf('pfError').textContent = '';
+  }
+  function pfActualizarLabelCantidad(){
+    const c = pfForm.coin;
+    $pf('pfCantidadLabel').textContent = (pfForm.tipo === 'cripto' && c && c.symbol)
+      ? 'Cantidad de ' + String(c.symbol).toUpperCase() : 'Cantidad';
+  }
+  // Nombre y símbolo de respaldo cuando solo se conoce el ID (p. ej. "usd-coin" → "Usd Coin")
+  function pfCoinDesdeId(id){
+    return pfCoinsVistos[id] || {
+      id, symbol: id.split('-')[0].slice(0, 6).toUpperCase(),
+      name: id.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ')
+    };
+  }
+  function pfRenderComunes(){
+    $pf('pfComunes').innerHTML = PF_COMUNES.map(c =>
+      `<button type="button" class="pf-chip" data-pfcoin="${escapeHtml(c.id)}"><b>${escapeHtml(c.symbol)}</b>${escapeHtml(c.name)}</button>`
+    ).join('');
+  }
+  function pfConvCosto(){
+    const el = $pf('pfCostoConv');
+    const v = parseFloat($pf('pfCosto').value);
+    const mon = $pf('pfCostoMoneda').value;
+    const prev = pfForm.editId ? portafolio.activos[pfForm.editId] : null;
+    if(prev && prev.costo && v === prev.costo.monto && mon === prev.costo.moneda){
+      el.textContent = 'Guardado ' + (prev.costo.fecha ? 'el ' + fmtFecha(prev.costo.fecha) + ' ' : '') +
+        (prev.costo.trm ? 'con TRM ' + fmtNum.format(prev.costo.trm) : '') + ': ' +
+        fmtUSD.format(prev.costo.usd) + ' = ' + fmtCOP.format(prev.costo.cop) + '. Si no lo cambias, se conserva así.';
+      return;
+    }
+    if(isNaN(v) || v <= 0){ el.textContent = ''; return; }
+    const t = trm.value || 0;
+    if(!t){ el.textContent = 'Sin TRM no se puede guardar en las dos monedas: usa “editar” en la tarjeta de la TRM.'; return; }
+    el.textContent = '≈ ' + (mon === 'USD' ? fmtCOP.format(v * t) : fmtUSD.format(v / t)) +
+      ' con la TRM de hoy (' + fmtNum.format(t) + '). Se guarda en las dos monedas.';
+  }
+  function pfConvPrecio(){
+    const el = $pf('pfPrecioConv');
+    const v = parseFloat($pf('pfPrecio').value);
+    const mon = $pf('pfPrecioMoneda').value;
+    const t = trm.value || 0;
+    if(isNaN(v) || v <= 0 || !t){ el.textContent = ''; return; }
+    el.textContent = '≈ ' + (mon === 'USD' ? pfFmtPrecio(v * t, 'COP') : pfFmtPrecio(v / t, 'USD')) + ' por unidad con la TRM de hoy.';
+  }
+
+  function pfAbrirModal(id){
+    if(!pfPuedeEditar()) return;
+    const a = id ? portafolio.activos[id] : null;
+    pfForm.editId = a ? a.id : null;
+    $pf('pfModalTitle').textContent = a ? '✏️ Editar activo' : '📈 Agregar activo';
+    $pf('pfModalSub').textContent = a
+      ? 'Cambia lo que necesites. Si no tocas lo que pagaste, se conserva con la TRM del día en que lo registraste.'
+      : 'Elige si es una cripto (precio automático) u otro activo con precio manual.';
+    $pf('pfGuardarBtn').textContent = a ? 'Guardar cambios' : 'Guardar activo';
+    // Buscador limpio
+    clearTimeout(pfBusqTimer);
+    if(pfBusqCtrl){ const c = pfBusqCtrl; pfBusqCtrl = null; c.abort(); }
+    $pf('pfBuscar').value = '';
+    $pf('pfResultados').innerHTML = '';
+    $pf('pfBuscarEstado').textContent = ''; $pf('pfBuscarEstado').className = 'pf-hint';
+    $pf('pfIdBox').style.display = 'none'; $pf('pfIdInput').value = '';
+    $pf('pfIdEstado').textContent = ''; $pf('pfIdEstado').className = 'pf-hint';
+    $pf('pfError').textContent = '';
+    // Campos
+    const manual = !!(a && a.tipo === 'manual');
+    $pf('pfNombre').value  = manual ? (a.nombre || '') : '';
+    $pf('pfSimbolo').value = manual ? (a.simbolo || '') : '';
+    $pf('pfPrecio').value  = (manual && a.precio != null) ? a.precio : '';
+    $pf('pfPrecioMoneda').value = (manual && a.precioMoneda === 'USD') ? 'USD' : 'COP';
+    $pf('pfCantidad').value = a ? a.cantidad : '';
+    $pf('pfCosto').value = (a && a.costo && a.costo.monto != null) ? a.costo.monto : '';
+    $pf('pfCostoMoneda').value = (a && a.costo) ? (a.costo.moneda === 'COP' ? 'COP' : 'USD')
+                                                : (portafolio.moneda === 'COP' ? 'COP' : 'USD');
+    pfRenderComunes();
+    pfSetTipo(a ? a.tipo : 'cripto');
+    pfSetCoin(a && a.tipo === 'cripto' ? { id:a.cgId, symbol:a.simbolo, name:a.nombre } : null);
+    pfConvCosto(); pfConvPrecio();
+    pfModal.classList.add('show');
+    if(!a) setTimeout(()=> $pf('pfBuscar').focus(), 60);
+  }
+  function pfCerrarModal(){
+    pfModal.classList.remove('show');
+    pfForm.editId = null;
+    clearTimeout(pfBusqTimer);
+    if(pfBusqCtrl){ const c = pfBusqCtrl; pfBusqCtrl = null; c.abort(); }
+  }
+
+  // Buscador de CoinGecko (con pausa al escribir para no gastar el límite de la API)
+  $pf('pfBuscar').addEventListener('input', ()=>{
+    clearTimeout(pfBusqTimer);
+    const q = $pf('pfBuscar').value.trim();
+    const estado = $pf('pfBuscarEstado');
+    estado.className = 'pf-hint';
+    if(q.length < 2){
+      if(pfBusqCtrl){ const c = pfBusqCtrl; pfBusqCtrl = null; c.abort(); }
+      $pf('pfResultados').innerHTML = ''; estado.textContent = '';
+      return;
+    }
+    estado.textContent = 'Buscando…';
+    pfBusqTimer = setTimeout(()=> pfBuscar(q), 450);
+  });
+  async function pfBuscar(q){
+    const clave = q.toLowerCase();
+    if(pfBusqCache[clave]){ pfPintarResultados(pfBusqCache[clave], q); return; }
+    const ctrl = new AbortController();
+    const previo = pfBusqCtrl; pfBusqCtrl = ctrl;
+    if(previo) previo.abort();
+    const corte = setTimeout(()=> ctrl.abort(), 12000);
+    try{
+      const res = await fetch(CG_API + "/search?query=" + encodeURIComponent(q), { headers:{ "Accept":"application/json" }, signal: ctrl.signal });
+      if(!res.ok) throw new Error(res.status === 429 ? "limite" : "HTTP " + res.status);
+      const data = await res.json();
+      const coins = (data && Array.isArray(data.coins) ? data.coins : [])
+        .filter(c => c && c.id).slice(0, 8)
+        .map(c => ({ id:String(c.id), symbol:String(c.symbol || ""), name:String(c.name || c.id),
+                     rank:(typeof c.market_cap_rank === 'number') ? c.market_cap_rank : null }));
+      pfBusqCache[clave] = coins;
+      if(pfBusqCtrl === ctrl){ pfBusqCtrl = null; pfPintarResultados(coins, q); }
+    }catch(e){
+      if(pfBusqCtrl !== ctrl) return;   // la reemplazó otra búsqueda o se cerró el modal
+      pfBusqCtrl = null;
+      console.warn("Búsqueda en CoinGecko:", e);
+      $pf('pfResultados').innerHTML = '';
+      const estado = $pf('pfBuscarEstado');
+      estado.className = 'pf-hint err';
+      estado.textContent = (navigator.onLine === false ? 'Sin internet.'
+                          : (e && e.message === 'limite') ? 'CoinGecko pidió esperar un momento (límite de consultas).'
+                          : 'La búsqueda no respondió.') + ' Elige una de la lista o escribe el ID de CoinGecko.';
+      $pf('pfIdBox').style.display = '';   // abre la opción de escribir el ID
+    }finally{ clearTimeout(corte); }
+  }
+  function pfPintarResultados(coins, q){
+    const estado = $pf('pfBuscarEstado');
+    estado.className = 'pf-hint';
+    coins.forEach(c => { if(!pfCoinsVistos[c.id] || !PF_COMUNES.includes(pfCoinsVistos[c.id])) pfCoinsVistos[c.id] = c; });
+    if(!coins.length){
+      $pf('pfResultados').innerHTML = '';
+      estado.textContent = 'No encontré “' + q + '”. Prueba con otro nombre o escribe el ID de CoinGecko.';
+      return;
+    }
+    estado.textContent = '';
+    $pf('pfResultados').innerHTML = coins.map(c =>
+      `<button type="button" class="pf-result" data-pfcoin="${escapeHtml(c.id)}">` +
+        `<span class="sy">${escapeHtml(c.symbol.toUpperCase())}</span>` +
+        `<span class="nm">${escapeHtml(c.name)}</span>` +
+        `<span class="rk">${c.rank ? '#' + c.rank : ''}</span></button>`
+    ).join('');
+  }
+
+  // ID escrito a mano: se verifica con una llamada real a /simple/price
+  async function pfVerificarId(){
+    const estado = $pf('pfIdEstado');
+    let id = $pf('pfIdInput').value.trim().toLowerCase();
+    const deUrl = id.match(/(?:coins|monedas)\/([a-z0-9-]+)/);   // también acepta el enlace completo
+    if(deUrl) id = deUrl[1];
+    if(!/^[a-z0-9][a-z0-9-]*$/.test(id)){
+      estado.className = 'pf-hint err';
+      estado.textContent = 'Escribe solo el ID: letras minúsculas, números y guiones (ej: zcash).';
+      return;
+    }
+    const btn = $pf('pfIdUsar');
+    btn.disabled = true;
+    estado.className = 'pf-hint'; estado.textContent = 'Verificando en CoinGecko…';
+    const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    const corte = setTimeout(()=>{ if(ctrl) ctrl.abort(); }, 12000);
+    try{
+      const res = await fetch(CG_API + "/simple/price?ids=" + encodeURIComponent(id) + "&vs_currencies=usd&include_24hr_change=true",
+                              { headers:{ "Accept":"application/json" }, signal: ctrl ? ctrl.signal : undefined });
+      if(!res.ok) throw new Error(res.status === 429 ? "limite" : "HTTP " + res.status);
+      const data = await res.json();
+      const p = data && data[id];
+      if(!p || typeof p.usd !== 'number'){
+        estado.className = 'pf-hint err';
+        estado.textContent = 'CoinGecko no tiene ninguna moneda con el ID “' + id + '”. Revisa cómo está escrito.';
+        return;
+      }
+      pfPrecios[id] = { usd:p.usd, ch24:(typeof p.usd_24h_change === 'number') ? p.usd_24h_change : null, ts:Date.now() };
+      estado.textContent = '';
+      pfSetCoin(pfCoinDesdeId(id));
+    }catch(e){
+      console.warn("Verificar ID en CoinGecko:", e);
+      const motivo = navigator.onLine === false ? 'sin internet' : (e && e.message === 'limite') ? 'límite de CoinGecko' : 'CoinGecko no respondió';
+      if(confirm('No pude verificar “' + id + '” ahora (' + motivo + ').\n\n¿Usarlo de todas formas? Su precio aparecerá cuando CoinGecko responda.')){
+        estado.textContent = '';
+        pfSetCoin(pfCoinDesdeId(id));
+      } else {
+        estado.className = 'pf-hint err';
+        estado.textContent = 'No se pudo verificar. Intenta de nuevo en un momento.';
+      }
+    }finally{ clearTimeout(corte); btn.disabled = false; }
+  }
+
+  function pfGuardarModal(){
+    const err = $pf('pfError');
+    err.textContent = '';
+    const fallo = (msg, el)=>{ err.textContent = msg; if(el) el.focus(); };
+    const prev = pfForm.editId ? portafolio.activos[pfForm.editId] : null;
+    let base;
+    if(pfForm.tipo === 'cripto'){
+      const c = pfForm.coin;
+      if(!c || !c.id) return fallo('Elige la moneda: búscala, tócala en la lista o escribe su ID de CoinGecko.', $pf('pfBuscar'));
+      base = { tipo:'cripto', cgId:c.id,
+               simbolo:String(c.symbol || '').toUpperCase().slice(0, 12),
+               nombre:String(c.name || c.id).slice(0, 60) };
+    } else {
+      const nombre = $pf('pfNombre').value.trim();
+      if(!nombre) return fallo('Escribe el nombre del activo.', $pf('pfNombre'));
+      const precio = parseFloat($pf('pfPrecio').value);
+      if(!(precio > 0)) return fallo('Escribe el precio por unidad (mayor que cero).', $pf('pfPrecio'));
+      const pm = $pf('pfPrecioMoneda').value === 'USD' ? 'USD' : 'COP';
+      const mismoPrecio = !!(prev && prev.tipo === 'manual' && prev.precio === precio && prev.precioMoneda === pm && prev.precioFecha);
+      base = { tipo:'manual', nombre, simbolo:$pf('pfSimbolo').value.trim().toUpperCase().slice(0, 8),
+               precio, precioMoneda:pm, precioFecha: mismoPrecio ? prev.precioFecha : Date.now() };
+    }
+    const cantidad = parseFloat($pf('pfCantidad').value);
+    if(!(cantidad > 0)) return fallo('Escribe la cantidad (mayor que cero).', $pf('pfCantidad'));
+
+    // Lo pagado se guarda en USD y en COP con la TRM del día en que se registra: así la
+    // ganancia en pesos incluye lo que se movió el dólar desde entonces.
+    let costo = null;
+    const costoTxt = $pf('pfCosto').value.trim();
+    if(costoTxt !== ''){
+      const monto = parseFloat(costoTxt);
+      const cm = $pf('pfCostoMoneda').value === 'COP' ? 'COP' : 'USD';
+      if(isNaN(monto) || monto < 0) return fallo('Lo que pagaste no es un número válido.', $pf('pfCosto'));
+      if(prev && prev.costo && prev.costo.monto === monto && prev.costo.moneda === cm){
+        costo = prev.costo;   // sin cambios: conserva la TRM del día original
+      } else {
+        const t = trm.value || 0;
+        if(!t) return fallo('No hay TRM disponible para guardar lo pagado en las dos monedas. Usa “editar” en la tarjeta de la TRM, arriba.');
+        costo = { monto, moneda:cm, usd:(cm === 'USD' ? monto : monto / t), cop:(cm === 'COP' ? monto : Math.round(monto * t)),
+                  trm:t, fecha:todayISO() };
+      }
+    }
+
+    const ahora = Date.now();
+    const id = prev ? prev.id : "act_" + ahora + "_" + Math.random().toString(36).slice(2, 7);
+    const activo = Object.assign({ id, cantidad, creado:(prev && prev.creado) ? prev.creado : ahora, actualizado:ahora }, base);
+    if(costo) activo.costo = costo;
+    portafolio.activos[id] = activo;
+    pfGuardar();
+    pfCerrarModal();
+    renderPortafolio();
+    showToast(prev ? "✏️ “" + activo.nombre + "” actualizado" : "✅ “" + activo.nombre + "” agregado a tu portafolio");
+    // Si de esa moneda no hay precio (o es viejo), se consulta ya, sin esperar los 5 min
+    const pc = (activo.tipo === 'cripto') ? pfPrecios[activo.cgId] : null;
+    if(activo.tipo === 'cripto' && (!pc || Date.now() - (pc.ts || 0) > PF_AUTO_MS)) pfActualizarPrecios('nuevo');
+  }
+
+  pfModal.addEventListener('click', (e)=>{
+    if(e.target === pfModal){ pfCerrarModal(); return; }
+    const coinBtn = e.target.closest('[data-pfcoin]');
+    if(coinBtn){
+      const c = pfCoinsVistos[coinBtn.dataset.pfcoin];
+      if(c){ pfSetCoin(c); setTimeout(()=> $pf('pfCantidad').focus(), 30); }
+      return;
+    }
+    const tipoBtn = e.target.closest('[data-pftipo]');
+    if(tipoBtn) pfSetTipo(tipoBtn.dataset.pftipo);
+  });
+  $pf('pfCambiarMoneda').addEventListener('click', ()=>{ pfSetCoin(null); setTimeout(()=> $pf('pfBuscar').focus(), 30); });
+  $pf('pfIdToggle').addEventListener('click', ()=>{
+    const box = $pf('pfIdBox');
+    const abrir = box.style.display === 'none';
+    box.style.display = abrir ? '' : 'none';
+    if(abrir) $pf('pfIdInput').focus();
+  });
+  $pf('pfIdUsar').addEventListener('click', pfVerificarId);
+  $pf('pfIdInput').addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); pfVerificarId(); } });
+  $pf('pfCosto').addEventListener('input', pfConvCosto);
+  $pf('pfCostoMoneda').addEventListener('change', pfConvCosto);
+  $pf('pfPrecio').addEventListener('input', pfConvPrecio);
+  $pf('pfPrecioMoneda').addEventListener('change', pfConvPrecio);
+  $pf('pfGuardarBtn').addEventListener('click', pfGuardarModal);
+  $pf('pfCancelar').addEventListener('click', pfCerrarModal);
+  ['pfCantidad','pfCosto','pfNombre','pfPrecio'].forEach(id=>
+    $pf(id).addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); pfGuardarModal(); } }));
 
   // El arranque ahora lo controla la sesión (onAuthStateChanged → startApp).
 </script>
