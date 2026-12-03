@@ -1318,6 +1318,38 @@
   .pf-grid .s{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-dim); margin-top:2px; word-break:break-word; }
   .pf-grid .s.txt{ font-family:'Hanken Grotesk',sans-serif; }
   .pf-item .cat-row{ margin-top:13px; }
+  .pf-grid .ancho{ grid-column:1 / -1; }
+  .pf-grid .ancho .v{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .pf-grid .ancho .v small{ font-size:12.5px; font-weight:600; }
+  /* Compras graduales: pie de la tarjeta y lista de compras */
+  .pf-foot{ display:flex; gap:8px; margin-top:13px; flex-wrap:wrap; }
+  .pf-foot .pf-mini-btn{ padding:9px 13px; }
+  .pf-ver{
+    background:transparent; border:1px solid var(--line); color:var(--text-dim); border-radius:10px;
+    padding:9px 13px; cursor:pointer; font-family:'Hanken Grotesk',sans-serif; font-size:13px; font-weight:600;
+  }
+  .pf-ver:hover{ border-color:var(--gold-soft); color:var(--gold); }
+  .pf-compras{ display:flex; flex-direction:column; gap:7px; margin-top:10px; }
+  .pf-compra{
+    display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line-soft);
+    border-radius:10px; padding:9px 11px;
+  }
+  .pf-compra .ci{ flex:1; min-width:0; }
+  .pf-compra .c1{ font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; word-break:break-word; }
+  .pf-compra .c2{ font-size:12px; color:var(--text-dim); margin-top:2px; word-break:break-word; }
+  .pf-compra .c2.falta{ color:var(--gold); }
+  .pf-compra .pf-acts .edit, .pf-compra .pf-acts .del{ width:28px; height:28px; font-size:13px; }
+  .pf-resumen{
+    background:rgba(95,197,155,.08); border:1px solid rgba(95,197,155,.28); border-radius:11px;
+    padding:11px 13px; font-size:13px; color:var(--text); line-height:1.55;
+  }
+  .pf-resumen:empty{ display:none; }
+  .pf-resumen b{ color:var(--emerald); font-family:'JetBrains Mono',monospace; }
+  .pf-ya{
+    background:rgba(224,179,87,.08); border:1px solid rgba(224,179,87,.3); border-radius:11px;
+    padding:10px 13px; font-size:13px; color:var(--text); line-height:1.5;
+  }
+  .pf-ya:empty{ display:none; }
   .pf-empty{ font-size:13.5px; color:var(--text-faint); line-height:1.6; text-align:center; padding:20px 14px; border:1px dashed var(--line); border-radius:12px; }
   .pf-nota{ font-size:12.5px; color:var(--text-faint); line-height:1.5; margin-top:-4px; margin-bottom:12px; }
   .pf-nota:empty{ display:none; }
@@ -2110,29 +2142,75 @@
         <div class="pf-hint" id="pfPrecioConv"></div>
       </div>
 
-      <!-- Común a los dos tipos -->
+      <!-- Si ya tienes ese activo, esto se suma como una compra nueva -->
+      <div class="pf-ya" id="pfYaTienes"></div>
+
+      <!-- Primera compra (solo al agregar; al editar, la cantidad sale de las compras) -->
+      <div id="pfBloqueCompra" class="pf-form" style="margin:0">
+        <div class="field">
+          <label for="pfCantidad" id="pfCantidadLabel">Cantidad</label>
+          <input type="number" id="pfCantidad" class="num" placeholder="Ej: 12.5" step="any" min="0" inputmode="decimal" />
+        </div>
+        <div class="pf-fila">
+          <div class="field">
+            <label for="pfCosto">¿Cuánto pagaste en total? <span style="color:var(--text-faint);font-weight:400">(opcional)</span></label>
+            <input type="number" id="pfCosto" class="num" placeholder="0" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="pfCostoMoneda">Moneda</label>
+            <select id="pfCostoMoneda">
+              <option value="USD">USD</option>
+              <option value="COP">COP</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pfFecha">Fecha de la compra</label>
+          <input type="date" id="pfFecha" class="num" />
+        </div>
+        <div class="pf-hint" id="pfCostoConv"></div>
+      </div>
+      <div class="pf-hint" id="pfEditNota" style="display:none">La cantidad y lo pagado salen de tus compras. Para sumar una, usa <b>➕ Compra</b> en la tarjeta; para corregir una, ábrela en <b>Compras</b>.</div>
+      <div class="pf-hint err" id="pfError"></div>
+    </div>
+    <button class="modal-close" id="pfGuardarBtn">Guardar activo</button>
+    <button type="button" class="pf-cancel" id="pfCancelar">Cancelar</button>
+  </div>
+</div>
+
+<!-- ===== Modal: registrar / editar una compra de un activo ===== -->
+<div class="modal-overlay" id="pfCompraModal">
+  <div class="modal pf-modal">
+    <h3 id="pfCompraTitulo">➕ Nueva compra</h3>
+    <div class="msub" id="pfCompraSub">Se suma a lo que ya tienes y el precio promedio se recalcula.</div>
+    <div class="pf-form">
       <div class="field">
-        <label for="pfCantidad" id="pfCantidadLabel">Cantidad</label>
-        <input type="number" id="pfCantidad" class="num" placeholder="Ej: 12.5" step="any" min="0" inputmode="decimal" />
+        <label for="pfCompraCantidad" id="pfCompraCantidadLabel">Cantidad comprada</label>
+        <input type="number" id="pfCompraCantidad" class="num" placeholder="Ej: 0.5" step="any" min="0" inputmode="decimal" />
       </div>
       <div class="pf-fila">
         <div class="field">
-          <label for="pfCosto">¿Cuánto pagaste en total? <span style="color:var(--text-faint);font-weight:400">(opcional)</span></label>
-          <input type="number" id="pfCosto" class="num" placeholder="0" step="any" min="0" inputmode="decimal" />
+          <label for="pfCompraCosto">¿Cuánto pagaste?</label>
+          <input type="number" id="pfCompraCosto" class="num" placeholder="0" step="any" min="0" inputmode="decimal" />
         </div>
         <div class="field">
-          <label for="pfCostoMoneda">Moneda</label>
-          <select id="pfCostoMoneda">
+          <label for="pfCompraMoneda">Moneda</label>
+          <select id="pfCompraMoneda">
             <option value="USD">USD</option>
             <option value="COP">COP</option>
           </select>
         </div>
       </div>
-      <div class="pf-hint" id="pfCostoConv"></div>
-      <div class="pf-hint err" id="pfError"></div>
+      <div class="field">
+        <label for="pfCompraFecha">Fecha de la compra</label>
+        <input type="date" id="pfCompraFecha" class="num" />
+      </div>
+      <div class="pf-hint" id="pfCompraConv"></div>
+      <div class="pf-resumen" id="pfCompraResumen"></div>
+      <div class="pf-hint err" id="pfCompraError"></div>
     </div>
-    <button class="modal-close" id="pfGuardarBtn">Guardar activo</button>
-    <button type="button" class="pf-cancel" id="pfCancelar">Cancelar</button>
+    <button class="modal-close" id="pfCompraGuardar">Sumar compra</button>
+    <button type="button" class="pf-cancel" id="pfCompraCancelar">Cancelar</button>
   </div>
 </div>
 
@@ -4849,6 +4927,7 @@
   let pfPrecios = pfCargarPrecios();
   const pfEstado = { cargando:false, error:null, ultimoIntento:0, pendiente:false };
   let pfTimer = null;
+  const pfComprasAbiertas = new Set();   // activos con la lista de compras desplegada (sobrevive al re-render)
   const pfCoinsVistos = {};   // id → {id, symbol, name} de la lista fija y de las búsquedas
   PF_COMUNES.forEach(c => pfCoinsVistos[c.id] = c);
 
@@ -4893,15 +4972,67 @@
       if(!x || typeof x !== 'object') return;
       if(x.tipo !== 'cripto' && x.tipo !== 'manual') return;
       if(x.tipo === 'cripto' && !x.cgId) return;
-      const act = Object.assign({}, x, { id:k, cantidad: pfNum(x.cantidad) || 0 });
+      const act = Object.assign({}, x, { id:k });
       if(act.tipo === 'manual') act.precio = pfNum(x.precio);
-      if(act.costo && typeof act.costo === 'object'){
-        act.costo = Object.assign({}, act.costo, { monto:pfNum(act.costo.monto), usd:pfNum(act.costo.usd), cop:pfNum(act.costo.cop), trm:pfNum(act.costo.trm) });
-        if(act.costo.usd == null || act.costo.cop == null) delete act.costo;
-      } else delete act.costo;
+      // Compras: { <idCompra>: { fecha, cantidad, costo? } }. De ahí salen la cantidad, lo pagado y el promedio.
+      const compras = {};
+      if(x.compras && typeof x.compras === 'object'){
+        Object.keys(x.compras).forEach(cid=>{
+          const c = x.compras[cid];
+          const cant = c && typeof c === 'object' ? pfNum(c.cantidad) : null;
+          if(!(cant > 0)) return;
+          const comp = { id:cid, fecha: pfFechaValida(c.fecha) ? c.fecha : '', cantidad:cant, creado: pfNum(c.creado) || 0 };
+          const co = pfCostoNorm(c.costo);
+          if(co) comp.costo = co;
+          compras[cid] = comp;
+        });
+      } else if(pfNum(x.cantidad) > 0){
+        // Activo guardado antes de las compras graduales: su cantidad y lo pagado pasan a ser la primera compra
+        const co = pfCostoNorm(x.costo);
+        const comp = { id:'c_inicial', fecha: (co && pfFechaValida(co.fecha)) ? co.fecha : pfIsoDeTs(x.creado),
+                       cantidad: pfNum(x.cantidad), creado: pfNum(x.creado) || 0 };
+        if(co) comp.costo = co;
+        compras.c_inicial = comp;
+      }
+      act.compras = compras;
+      pfRecalcular(act);
       out.activos[k] = act;
     });
     return out;
+  }
+  function pfFechaValida(f){ return typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f); }
+  // Fecha local YYYY-MM-DD de un timestamp
+  function pfIsoDeTs(ts){
+    const n = pfNum(ts);
+    if(!n) return '';
+    const d = new Date(n);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+  // Lo pagado en una compra: { monto, moneda, usd, cop, trm, fecha } (USD y COP con la TRM de su fecha)
+  function pfCostoNorm(c){
+    if(!c || typeof c !== 'object') return null;
+    const usd = pfNum(c.usd), cop = pfNum(c.cop);
+    if(usd == null || cop == null) return null;
+    const moneda = (c.moneda === 'COP') ? 'COP' : 'USD';
+    const monto = pfNum(c.monto);
+    return { monto: monto != null ? monto : (moneda === 'COP' ? cop : usd), moneda, usd, cop,
+             trm: pfNum(c.trm), fecha: pfFechaValida(c.fecha) ? c.fecha : '' };
+  }
+  // Compras de un activo, de la más reciente a la más antigua
+  function pfComprasDe(a){
+    const c = (a && a.compras) || {};
+    return Object.keys(c).map(k => c[k]).filter(Boolean)
+      .sort((x, y) => String(y.fecha).localeCompare(String(x.fecha)) || (y.creado || 0) - (x.creado || 0));
+  }
+  // Cantidad total y lo pagado total (en USD y COP) a partir de las compras. Lo pagado solo existe
+  // si TODAS las compras lo tienen: si falta en alguna, el promedio y la ganancia no serían ciertos.
+  function pfRecalcular(a){
+    const lista = pfComprasDe(a);
+    let cant = 0, usd = 0, cop = 0, sinCosto = 0;
+    lista.forEach(c=>{ cant += c.cantidad; if(c.costo){ usd += c.costo.usd; cop += c.costo.cop; } else sinCosto++; });
+    a.cantidad = cant;
+    a.costo = (lista.length && !sinCosto) ? { usd, cop } : null;
+    return a;
   }
   // Firebase no acepta undefined ni NaN: se quitan (y los null, que en Firebase equivalen a borrar)
   function pfLimpio(o){
@@ -4963,6 +5094,8 @@
     portafolio = pfVacio();
     pfAlCerrar();
     pfCerrarModal();
+    pfCerrarCompra();
+    pfComprasAbiertas.clear();
   }
   // Con listener (sesión real) solo se edita cuando ya llegó lo que hay en la nube
   function pfPuedeEditar(){
@@ -5142,14 +5275,19 @@
     }
     const precio = (m === 'USD') ? pUsd : pCop;
     const valor = (precio != null) ? precio * (a.cantidad || 0) : null;
-    // El costo quedó guardado en las dos monedas el día que se registró: en COP, la ganancia
+    // Cada compra guardó lo pagado en las dos monedas con la TRM de su fecha: en COP, la ganancia
     // incluye lo que se movió el dólar desde entonces.
     const costo = a.costo ? (m === 'USD' ? a.costo.usd : a.costo.cop) : null;
     const gan = (valor != null && costo != null) ? valor - costo : null;
     const ganPct = (gan != null && costo > 0) ? gan / costo * 100 : null;
     // Cambio en 24 h: solo cripto, con el % de CoinGecko (en COP se aplica sobre la TRM de hoy)
     const d24 = (valor != null && ch24 != null && ch24 > -100) ? valor - valor / (1 + ch24 / 100) : null;
-    return { precio, valor, costo, gan, ganPct, ch24, d24, tienePrecio, faltaTrm: tienePrecio && precio == null };
+    // Precio promedio de compra = todo lo pagado ÷ cantidad total (en la moneda elegida)
+    const prom = (costo != null && a.cantidad > 0) ? costo / a.cantidad : null;
+    const compras = pfComprasDe(a);
+    const sinCosto = compras.filter(c => !c.costo).length;
+    return { precio, valor, costo, gan, ganPct, ch24, d24, prom, nCompras: compras.length, sinCosto,
+             tienePrecio, faltaTrm: tienePrecio && precio == null };
   }
 
   // ---------- Render ----------
@@ -5211,7 +5349,7 @@
     const notas = [];
     if(sinPrecio) notas.push(sinPrecio === 1 ? "1 activo aún no tiene precio y no suma al total." : sinPrecio + " activos aún no tienen precio y no suman al total.");
     if(sinTrm) notas.push("Sin TRM no se pueden convertir " + (sinTrm === 1 ? "1 activo" : sinTrm + " activos") + ": usa “editar” en la tarjeta de la TRM.");
-    if(conCosto && sinCosto) notas.push((sinCosto === 1 ? "1 activo no tiene" : sinCosto + " activos no tienen") + " lo pagado registrado y no cuenta" + (sinCosto === 1 ? "" : "n") + " en la ganancia.");
+    if(conCosto && sinCosto) notas.push((sinCosto === 1 ? "1 activo tiene" : sinCosto + " activos tienen") + " compras sin lo pagado y no cuenta" + (sinCosto === 1 ? "" : "n") + " en la ganancia.");
     document.getElementById('pfNota').textContent = notas.join(" ");
 
     // Lista de activos (de mayor a menor valor; los sin precio al final)
@@ -5240,14 +5378,19 @@
     }
     const t = trm.value || 0;
     const valorAlt = (v.valor != null && t) ? "≈ " + (m === "USD" ? fmtCOP.format(v.valor * t) : fmtUSD.format(v.valor / t)) : "";
-    const costoSub = a.costo
-      ? (a.costo.trm ? "con TRM " + fmtNum.format(a.costo.trm) : "")
-      : "no registrado";
+    const nTxt = v.nCompras === 1 ? "1 compra" : v.nCompras + " compras";
+    // Si falta lo pagado en alguna compra, no hay promedio ni ganancia: se dice en cuántas falta
+    const falta = v.sinCosto ? (v.sinCosto === v.nCompras ? "falta lo pagado" : "falta en " + v.sinCosto + " de " + nTxt) : "";
+    const promSub = falta || nTxt;
+    const unica = (v.nCompras === 1) ? pfComprasDe(a)[0] : null;   // con una sola compra se muestra su TRM
+    const costoSub = falta || ((unica && unica.costo && unica.costo.trm) ? "con TRM " + fmtNum.format(unica.costo.trm) : "en " + nTxt);
     const ganTxt = (v.gan != null) ? pfFmtDelta(v.gan, m) : "—";
-    const ganSub = (v.gan != null) ? (v.ganPct != null ? pfFmtPct(v.ganPct) : "") : (a.costo ? "" : "agrega lo pagado");
+    const ganPct = (v.gan != null && v.ganPct != null) ? pfFmtPct(v.ganPct) : (v.gan == null && falta ? "agrega lo pagado en Compras" : "");
     const cls = (v.gan != null) ? pfClase(v.gan) : "";
     const pct = (v.valor != null && total > 0) ? (v.valor / total) * 100 : 0;
     const pctTxt = pct.toLocaleString('es-CO', { maximumFractionDigits: (pct > 0 && pct < 10) ? 1 : 0 });
+    const abierto = pfComprasAbiertas.has(a.id);
+    const comprasHtml = abierto ? `<div class="pf-compras">${pfComprasDe(a).map(c => pfCompraHtml(a, c, sym)).join("")}</div>` : "";
     return `<div class="pf-item">
       <div class="pf-item-top">
         <div class="pf-sym${a.tipo === 'manual' ? ' manual' : ''}">${escapeHtml(sym)}</div>
@@ -5261,14 +5404,47 @@
         </div>
       </div>
       <div class="pf-grid">
-        <div><div class="k">Precio</div><div class="v">${pfFmtPrecio(v.precio, m)}</div>${precioSub}</div>
+        <div><div class="k">Precio actual</div><div class="v">${pfFmtPrecio(v.precio, m)}</div>${precioSub}</div>
+        <div><div class="k">Precio promedio</div><div class="v">${pfFmtPrecio(v.prom, m)}</div><div class="s txt">${escapeHtml(promSub)}</div></div>
         <div><div class="k">Valor</div><div class="v">${v.valor != null ? pfFmt(v.valor, m) : "—"}</div><div class="s">${valorAlt}</div></div>
-        <div><div class="k">Pagaste</div><div class="v">${v.costo != null ? pfFmt(v.costo, m) : "—"}</div><div class="s txt">${costoSub}</div></div>
-        <div><div class="k">Ganancia</div><div class="v ${cls}">${ganTxt}</div><div class="s ${cls}">${ganSub}</div></div>
+        <div><div class="k">Pagaste</div><div class="v">${v.costo != null ? pfFmt(v.costo, m) : "—"}</div><div class="s txt">${escapeHtml(costoSub)}</div></div>
+        <div class="ancho"><div class="k">Ganancia</div><div class="v ${cls}">${ganTxt}${ganPct ? ` <small class="${cls}">${escapeHtml(ganPct)}</small>` : ""}</div></div>
       </div>
       <div class="cat-row">
         <div class="cat-top"><span class="cat-name">Del portafolio</span><span class="cat-amt">${pctTxt}%</span></div>
         <div class="cat-bar-bg"><div class="cat-bar" style="width:${pct.toFixed(2)}%;background:${a.tipo === 'manual' ? '#7aa2f7' : 'var(--gold)'}"></div></div>
+      </div>
+      <div class="pf-foot">
+        <button type="button" class="pf-mini-btn" data-pfcompra="${id}">➕ Compra</button>
+        <button type="button" class="pf-ver" data-pfver="${id}" aria-expanded="${abierto}">Compras (${v.nCompras}) ${abierto ? "▴" : "▾"}</button>
+      </div>
+      ${comprasHtml}
+    </div>`;
+  }
+
+  // Una fila de la lista de compras: fecha, cantidad, lo pagado y el precio por unidad de esa compra
+  function pfCompraHtml(a, c, sym){
+    const aid = escapeHtml(a.id), cid = escapeHtml(c.id);
+    const linea1 = "+" + pfFmtCant.format(c.cantidad) + " " + sym;
+    let linea2, falta = false;
+    if(c.costo){
+      const mon = c.costo.moneda === 'COP' ? 'COP' : 'USD';
+      const unit = c.cantidad > 0 ? c.costo.monto / c.cantidad : null;
+      linea2 = (c.fecha ? pfFechaCorta(new Date(c.fecha + "T12:00:00").getTime()) + " · " : "") +
+               (c.costo.monto > 0
+                 ? "pagaste " + pfFmt(c.costo.monto, mon) + " " + mon +
+                   (unit != null ? " · " + pfFmtPrecio(unit, mon) + " c/u" : "") +
+                   (c.costo.trm ? " · TRM " + fmtNum.format(c.costo.trm) : "")
+                 : "sin costo (regalo o recompensa)");
+    } else {
+      falta = true;
+      linea2 = (c.fecha ? pfFechaCorta(new Date(c.fecha + "T12:00:00").getTime()) + " · " : "") + "sin lo pagado: tócala en ✎ para agregarlo";
+    }
+    return `<div class="pf-compra">
+      <div class="ci"><div class="c1">${escapeHtml(linea1)}</div><div class="c2${falta ? " falta" : ""}">${escapeHtml(linea2)}</div></div>
+      <div class="pf-acts">
+        <button class="edit" title="Editar compra" data-pfcedit="${aid}" data-c="${cid}">✎</button>
+        <button class="del" title="Eliminar compra" data-pfcdel="${aid}" data-c="${cid}">✕</button>
       </div>
     </div>`;
   }
@@ -5321,7 +5497,20 @@
     const ed = e.target.closest('[data-pfedit]');
     if(ed){ pfAbrirModal(ed.dataset.pfedit); return; }
     const del = e.target.closest('[data-pfdel]');
-    if(del) pfBorrar(del.dataset.pfdel);
+    if(del){ pfBorrar(del.dataset.pfdel); return; }
+    const compra = e.target.closest('[data-pfcompra]');
+    if(compra){ pfAbrirCompra(compra.dataset.pfcompra, null); return; }
+    const ver = e.target.closest('[data-pfver]');
+    if(ver){
+      const id = ver.dataset.pfver;
+      if(pfComprasAbiertas.has(id)) pfComprasAbiertas.delete(id); else pfComprasAbiertas.add(id);
+      renderPortafolio();
+      return;
+    }
+    const cEd = e.target.closest('[data-pfcedit]');
+    if(cEd){ pfAbrirCompra(cEd.dataset.pfcedit, cEd.dataset.c); return; }
+    const cDel = e.target.closest('[data-pfcdel]');
+    if(cDel) pfBorrarCompra(cDel.dataset.pfcdel, cDel.dataset.c);
   });
 
   function pfBorrar(id){
@@ -5346,6 +5535,7 @@
     $pf('pfBloqueCripto').style.display = pfForm.tipo === 'cripto' ? '' : 'none';
     $pf('pfBloqueManual').style.display = pfForm.tipo === 'manual' ? '' : 'none';
     pfActualizarLabelCantidad();
+    pfMostrarYaTienes();
     $pf('pfError').textContent = '';
   }
   function pfSetCoin(coin){
@@ -5358,7 +5548,33 @@
       $pf('pfElegidaId').textContent = 'ID de CoinGecko: ' + pfForm.coin.id;
     }
     pfActualizarLabelCantidad();
+    pfMostrarYaTienes();
     $pf('pfError').textContent = '';
+  }
+  // ¿Ya hay en el portafolio un activo igual? Cripto: mismo ID de CoinGecko. Otro: mismo nombre.
+  function pfNombreClave(s){
+    return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
+  }
+  function pfBuscarExistente(tipo, cgId, nombre, exceptoId){
+    return Object.keys(portafolio.activos).map(k => portafolio.activos[k]).find(a =>
+      a && a.id !== exceptoId && a.tipo === tipo &&
+      (tipo === 'cripto' ? a.cgId === cgId : (pfNombreClave(nombre) !== '' && pfNombreClave(a.nombre) === pfNombreClave(nombre)))
+    ) || null;
+  }
+  // Aviso en el modal: al agregar, se suma como compra; al editar, no se puede duplicar
+  function pfMostrarYaTienes(){
+    const el = $pf('pfYaTienes');
+    const editando = !!pfForm.editId;
+    const ex = (pfForm.tipo === 'cripto')
+      ? (pfForm.coin ? pfBuscarExistente('cripto', pfForm.coin.id, null, pfForm.editId) : null)
+      : pfBuscarExistente('manual', null, $pf('pfNombre').value, pfForm.editId);
+    $pf('pfGuardarBtn').textContent = editando ? 'Guardar cambios' : (ex ? 'Sumar compra' : 'Guardar activo');
+    if(!ex){ el.textContent = ''; return; }
+    const tienes = pfFmtCant.format(ex.cantidad || 0) + ' ' + pfSimbolo(ex);
+    el.textContent = editando
+      ? '⚠️ Ya tienes “' + ex.nombre + '” en tu portafolio (' + tienes + '). Elige otra o registra la compra en ese activo.'
+      : '➕ Ya tienes ' + tienes + ' de “' + ex.nombre + '”: esto se sumará como una compra nueva y el precio promedio se recalcula.' +
+        (pfForm.tipo === 'manual' ? ' El precio por unidad se actualiza al que pongas aquí.' : '');
   }
   function pfActualizarLabelCantidad(){
     const c = pfForm.coin;
@@ -5378,21 +5594,52 @@
     ).join('');
   }
   function pfConvCosto(){
-    const el = $pf('pfCostoConv');
-    const v = parseFloat($pf('pfCosto').value);
-    const mon = $pf('pfCostoMoneda').value;
-    const prev = pfForm.editId ? portafolio.activos[pfForm.editId] : null;
-    if(prev && prev.costo && v === prev.costo.monto && mon === prev.costo.moneda){
-      el.textContent = 'Guardado ' + (prev.costo.fecha ? 'el ' + fmtFecha(prev.costo.fecha) + ' ' : '') +
-        (prev.costo.trm ? 'con TRM ' + fmtNum.format(prev.costo.trm) : '') + ': ' +
-        fmtUSD.format(prev.costo.usd) + ' = ' + fmtCOP.format(prev.costo.cop) + '. Si no lo cambias, se conserva así.';
-      return;
-    }
-    if(isNaN(v) || v <= 0){ el.textContent = ''; return; }
+    $pf('pfCostoConv').textContent = pfTextoConv(parseFloat($pf('pfCosto').value), $pf('pfCostoMoneda').value, $pf('pfFecha').value);
+  }
+  // Explica con qué TRM se va a guardar lo pagado (la de hoy o la oficial de la fecha de la compra)
+  function pfTextoConv(v, mon, fecha){
+    if(isNaN(v) || v <= 0) return '';
+    if(fecha && fecha < todayISO()) return 'Se guarda en USD y en COP con la TRM oficial del ' + fmtFecha(fecha) + '.';
     const t = trm.value || 0;
-    if(!t){ el.textContent = 'Sin TRM no se puede guardar en las dos monedas: usa “editar” en la tarjeta de la TRM.'; return; }
-    el.textContent = '≈ ' + (mon === 'USD' ? fmtCOP.format(v * t) : fmtUSD.format(v / t)) +
-      ' con la TRM de hoy (' + fmtNum.format(t) + '). Se guarda en las dos monedas.';
+    if(!t) return 'Sin TRM no se puede guardar en las dos monedas: usa “editar” en la tarjeta de la TRM.';
+    return '≈ ' + (mon === 'USD' ? fmtCOP.format(v * t) : fmtUSD.format(v / t)) +
+           ' con la TRM de hoy (' + fmtNum.format(t) + '). Se guarda en las dos monedas.';
+  }
+
+  // ---------- TRM de una fecha (para compras con fecha pasada) ----------
+  const pfTrmCache = {};   // 'YYYY-MM-DD' → valor
+  async function pfTrmDeFecha(fecha){
+    if(!pfFechaValida(fecha)) throw new Error('fecha');
+    if(fecha >= todayISO() && trm.value) return trm.value;   // hoy: la misma TRM que usa toda la app
+    if(pfTrmCache[fecha]) return pfTrmCache[fecha];
+    // Misma fuente oficial que fetchTRM(): la TRM vigente ese día (cubre fines de semana y festivos)
+    const q = "SELECT valor, vigenciadesde WHERE vigenciadesde <= '" + fecha + "T00:00:00.000' ORDER BY vigenciadesde DESC LIMIT 1";
+    const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+    const corte = setTimeout(()=>{ if(ctrl) ctrl.abort(); }, 12000);
+    try{
+      const res = await fetch("https://www.datos.gov.co/resource/32sa-8pi3.json?$query=" + encodeURIComponent(q),
+                              { headers:{ "Accept":"application/json" }, signal: ctrl ? ctrl.signal : undefined });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const v = (data && data[0]) ? parseFloat(data[0].valor) : NaN;
+      if(!(v > 0)) throw new Error("sin TRM para " + fecha);
+      pfTrmCache[fecha] = v;
+      return v;
+    } finally { clearTimeout(corte); }
+  }
+  // Lo pagado en una compra, en USD y COP con la TRM oficial de su fecha. Si esa TRM no se puede
+  // traer, ofrece usar la de hoy. Devuelve null si no hay TRM o el usuario prefiere no seguir.
+  async function pfArmarCosto(monto, moneda, fecha, errEl){
+    let t;
+    try{ t = await pfTrmDeFecha(fecha); }
+    catch(e){
+      console.warn("TRM de la fecha " + fecha + ":", e);
+      const hoy = trm.value || 0;
+      if(!hoy){ errEl.textContent = 'No pude traer la TRM del ' + fmtFecha(fecha) + ' y no hay TRM de hoy. Intenta de nuevo con internet.'; return null; }
+      if(!confirm('No pude traer la TRM oficial del ' + fmtFecha(fecha) + '.\n\n¿Usar la de hoy (' + fmtNum.format(hoy) + ')?')) return null;
+      t = hoy;
+    }
+    return { monto, moneda, usd:(moneda === 'USD' ? monto : monto / t), cop:(moneda === 'COP' ? monto : Math.round(monto * t)), trm:t, fecha };
   }
   function pfConvPrecio(){
     const el = $pf('pfPrecioConv');
@@ -5407,11 +5654,16 @@
     if(!pfPuedeEditar()) return;
     const a = id ? portafolio.activos[id] : null;
     pfForm.editId = a ? a.id : null;
+    pfForm.coin = null;
     $pf('pfModalTitle').textContent = a ? '✏️ Editar activo' : '📈 Agregar activo';
     $pf('pfModalSub').textContent = a
-      ? 'Cambia lo que necesites. Si no tocas lo que pagaste, se conserva con la TRM del día en que lo registraste.'
-      : 'Elige si es una cripto (precio automático) u otro activo con precio manual.';
-    $pf('pfGuardarBtn').textContent = a ? 'Guardar cambios' : 'Guardar activo';
+      ? 'Cambia la moneda, el nombre o el precio manual.'
+      : 'Elige si es una cripto (precio automático) u otro activo con precio manual. Si ya lo tienes, se suma como una compra.';
+    // Al agregar se registra la primera compra; al editar, la cantidad y lo pagado salen de las compras
+    $pf('pfBloqueCompra').style.display = a ? 'none' : '';
+    $pf('pfEditNota').style.display = a ? '' : 'none';
+    $pf('pfFecha').max = todayISO();
+    $pf('pfFecha').value = todayISO();
     // Buscador limpio
     clearTimeout(pfBusqTimer);
     if(pfBusqCtrl){ const c = pfBusqCtrl; pfBusqCtrl = null; c.abort(); }
@@ -5427,10 +5679,9 @@
     $pf('pfSimbolo').value = manual ? (a.simbolo || '') : '';
     $pf('pfPrecio').value  = (manual && a.precio != null) ? a.precio : '';
     $pf('pfPrecioMoneda').value = (manual && a.precioMoneda === 'USD') ? 'USD' : 'COP';
-    $pf('pfCantidad').value = a ? a.cantidad : '';
-    $pf('pfCosto').value = (a && a.costo && a.costo.monto != null) ? a.costo.monto : '';
-    $pf('pfCostoMoneda').value = (a && a.costo) ? (a.costo.moneda === 'COP' ? 'COP' : 'USD')
-                                                : (portafolio.moneda === 'COP' ? 'COP' : 'USD');
+    $pf('pfCantidad').value = '';
+    $pf('pfCosto').value = '';
+    $pf('pfCostoMoneda').value = (portafolio.moneda === 'COP') ? 'COP' : 'USD';
     pfRenderComunes();
     pfSetTipo(a ? a.tipo : 'cripto');
     pfSetCoin(a && a.tipo === 'cripto' ? { id:a.cgId, symbol:a.simbolo, name:a.nombre } : null);
@@ -5550,7 +5801,16 @@
     }finally{ clearTimeout(corte); btn.disabled = false; }
   }
 
-  function pfGuardarModal(){
+  // Si de esa moneda no hay precio (o es viejo), se consulta ya, sin esperar los 5 min
+  function pfPedirPrecioSiFalta(a){
+    const pc = (a && a.tipo === 'cripto') ? pfPrecios[a.cgId] : null;
+    if(a && a.tipo === 'cripto' && (!pc || Date.now() - (pc.ts || 0) > PF_AUTO_MS)) pfActualizarPrecios('nuevo');
+  }
+  const pfNuevoId = (pre) => pre + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  let pfGuardandoActivo = false;
+
+  async function pfGuardarModal(){
+    if(pfGuardandoActivo) return;
     const err = $pf('pfError');
     err.textContent = '';
     const fallo = (msg, el)=>{ err.textContent = msg; if(el) el.focus(); };
@@ -5568,14 +5828,31 @@
       const precio = parseFloat($pf('pfPrecio').value);
       if(!(precio > 0)) return fallo('Escribe el precio por unidad (mayor que cero).', $pf('pfPrecio'));
       const pm = $pf('pfPrecioMoneda').value === 'USD' ? 'USD' : 'COP';
-      const mismoPrecio = !!(prev && prev.tipo === 'manual' && prev.precio === precio && prev.precioMoneda === pm && prev.precioFecha);
+      const ref = prev || pfBuscarExistente('manual', null, nombre, null);   // activo cuyo precio se actualiza
+      const mismoPrecio = !!(ref && ref.tipo === 'manual' && ref.precio === precio && ref.precioMoneda === pm && ref.precioFecha);
       base = { tipo:'manual', nombre, simbolo:$pf('pfSimbolo').value.trim().toUpperCase().slice(0, 8),
-               precio, precioMoneda:pm, precioFecha: mismoPrecio ? prev.precioFecha : Date.now() };
+               precio, precioMoneda:pm, precioFecha: mismoPrecio ? ref.precioFecha : Date.now() };
     }
+
+    // ----- Editar: cambia solo los datos del activo; la cantidad y lo pagado siguen saliendo de sus compras
+    if(prev){
+      const otro = pfBuscarExistente(base.tipo, base.cgId, base.nombre, prev.id);
+      if(otro) return fallo('Ya tienes “' + otro.nombre + '” en tu portafolio: registra ahí la compra.');
+      const activo = Object.assign({ id:prev.id, compras:prev.compras || {}, creado:prev.creado || Date.now(), actualizado:Date.now() }, base);
+      pfRecalcular(activo);
+      portafolio.activos[prev.id] = activo;
+      pfGuardar(); pfCerrarModal(); renderPortafolio();
+      showToast("✏️ “" + activo.nombre + "” actualizado");
+      pfPedirPrecioSiFalta(activo);
+      return;
+    }
+
+    // ----- Agregar: cantidad, lo pagado y fecha son una compra (la primera, o una más si ya lo tienes)
     const cantidad = parseFloat($pf('pfCantidad').value);
     if(!(cantidad > 0)) return fallo('Escribe la cantidad (mayor que cero).', $pf('pfCantidad'));
-
-    // Lo pagado se guarda en USD y en COP con la TRM del día en que se registra: así la
+    const fecha = $pf('pfFecha').value || todayISO();
+    if(!pfFechaValida(fecha) || fecha > todayISO()) return fallo('Revisa la fecha de la compra (no puede ser futura).', $pf('pfFecha'));
+    // Lo pagado se guarda en USD y en COP con la TRM de la fecha de la compra: así la
     // ganancia en pesos incluye lo que se movió el dólar desde entonces.
     let costo = null;
     const costoTxt = $pf('pfCosto').value.trim();
@@ -5583,29 +5860,172 @@
       const monto = parseFloat(costoTxt);
       const cm = $pf('pfCostoMoneda').value === 'COP' ? 'COP' : 'USD';
       if(isNaN(monto) || monto < 0) return fallo('Lo que pagaste no es un número válido.', $pf('pfCosto'));
-      if(prev && prev.costo && prev.costo.monto === monto && prev.costo.moneda === cm){
-        costo = prev.costo;   // sin cambios: conserva la TRM del día original
+      const btn = $pf('pfGuardarBtn');
+      pfGuardandoActivo = true; btn.disabled = true; btn.textContent = 'Guardando…';
+      try{ costo = await pfArmarCosto(monto, cm, fecha, err); }
+      finally{ pfGuardandoActivo = false; btn.disabled = false; pfMostrarYaTienes(); }
+      if(!costo) return;
+      if(!pfModal.classList.contains('show')) return;   // se cerró mientras se traía la TRM
+    }
+    const ahora = Date.now();
+    const compra = { id:pfNuevoId('c_'), fecha, cantidad, creado:ahora };
+    if(costo) compra.costo = costo;
+
+    const existente = pfBuscarExistente(base.tipo, base.cgId, base.nombre, null);
+    if(existente){
+      // Ya lo tienes: se suma como una compra más (no se duplica el activo)
+      existente.compras = existente.compras || {};
+      existente.compras[compra.id] = compra;
+      if(base.tipo === 'manual'){ existente.precio = base.precio; existente.precioMoneda = base.precioMoneda; existente.precioFecha = base.precioFecha; }
+      existente.actualizado = ahora;
+      pfRecalcular(existente);
+      pfGuardar(); pfCerrarModal(); renderPortafolio();
+      showToast("➕ Compra sumada a “" + existente.nombre + "”: ahora tienes " + pfFmtCant.format(existente.cantidad) + " " + pfSimbolo(existente));
+      pfPedirPrecioSiFalta(existente);
+      return;
+    }
+    const id = pfNuevoId('act_');
+    const activo = Object.assign({ id, compras:{ [compra.id]:compra }, creado:ahora, actualizado:ahora }, base);
+    pfRecalcular(activo);
+    portafolio.activos[id] = activo;
+    pfGuardar(); pfCerrarModal(); renderPortafolio();
+    showToast("✅ “" + activo.nombre + "” agregado a tu portafolio");
+    pfPedirPrecioSiFalta(activo);
+  }
+
+  // ---------- Compras graduales: registrar, editar y borrar compras de un activo ----------
+  const pfCompraModal = $pf('pfCompraModal');
+  const pfCompra = { activoId:null, compraId:null };
+  let pfGuardandoCompra = false;
+
+  function pfAbrirCompra(activoId, compraId){
+    if(!pfPuedeEditar()) return;
+    const a = portafolio.activos[activoId];
+    if(!a) return;
+    const c = (compraId && a.compras) ? a.compras[compraId] : null;
+    pfCompra.activoId = a.id;
+    pfCompra.compraId = c ? c.id : null;
+    const sym = pfSimbolo(a);
+    $pf('pfCompraTitulo').textContent = (c ? '✏️ Editar compra de ' : '➕ Nueva compra de ') + (a.nombre || sym);
+    $pf('pfCompraSub').textContent = c
+      ? 'Corrige lo que necesites: la cantidad total y el precio promedio se recalculan.'
+      : 'Se suma a lo que ya tienes y el precio promedio se recalcula.';
+    $pf('pfCompraGuardar').textContent = c ? 'Guardar cambios' : 'Sumar compra';
+    $pf('pfCompraCantidadLabel').textContent = 'Cantidad comprada de ' + sym;
+    $pf('pfCompraCantidad').value = c ? c.cantidad : '';
+    $pf('pfCompraCosto').value = (c && c.costo) ? c.costo.monto : '';
+    // Moneda: la de esa compra, si no la de la última compra con lo pagado, si no la del portafolio
+    const ultima = pfComprasDe(a).find(x => x.costo);
+    $pf('pfCompraMoneda').value = (c && c.costo) ? c.costo.moneda : (ultima ? ultima.costo.moneda : (portafolio.moneda === 'COP' ? 'COP' : 'USD'));
+    const f = $pf('pfCompraFecha');
+    f.max = todayISO();
+    f.value = (c && c.fecha) ? c.fecha : todayISO();
+    $pf('pfCompraError').textContent = '';
+    pfCompraPreview();
+    pfCompraModal.classList.add('show');
+    setTimeout(()=> $pf('pfCompraCantidad').focus(), 60);
+  }
+  function pfCerrarCompra(){
+    pfCompraModal.classList.remove('show');
+    pfCompra.activoId = null; pfCompra.compraId = null;
+  }
+  // Vista previa: con cuánto quedas y el nuevo precio promedio, en la moneda en que pagaste
+  function pfCompraPreview(){
+    const a = portafolio.activos[pfCompra.activoId];
+    const conv = $pf('pfCompraConv'), res = $pf('pfCompraResumen');
+    if(!a){ conv.textContent = ''; res.innerHTML = ''; return; }
+    const cant = parseFloat($pf('pfCompraCantidad').value);
+    const monto = parseFloat($pf('pfCompraCosto').value);
+    const mon = $pf('pfCompraMoneda').value === 'COP' ? 'COP' : 'USD';
+    const fecha = $pf('pfCompraFecha').value;
+    const prev = (pfCompra.compraId && a.compras) ? a.compras[pfCompra.compraId] : null;
+    const sinCambios = !!(prev && prev.costo && prev.costo.monto === monto && prev.costo.moneda === mon && prev.fecha === fecha);
+    conv.textContent = sinCambios
+      ? 'Guardado' + (prev.costo.trm ? ' con TRM ' + fmtNum.format(prev.costo.trm) : '') + ': ' + fmtUSD.format(prev.costo.usd) + ' = ' + fmtCOP.format(prev.costo.cop) + '.'
+      : pfTextoConv(monto, mon, fecha);
+    if(!(cant > 0)){ res.innerHTML = ''; return; }
+    const otras = pfComprasDe(a).filter(c => !prev || c.id !== prev.id);
+    const cantOtras = otras.reduce((s, c) => s + c.cantidad, 0);
+    const total = cantOtras + cant;
+    const sym = pfSimbolo(a);
+    let html = 'Quedarás con <b>' + escapeHtml(pfFmtCant.format(total) + ' ' + sym) + '</b>';
+    if(!isNaN(monto) && monto >= 0){
+      html += ' · esta compra a <b>' + escapeHtml(pfFmtPrecio(monto / cant, mon)) + '</b> c/u';
+      if(!otras.some(c => !c.costo)){
+        const pagadoOtras = otras.reduce((s, c) => s + (mon === 'USD' ? c.costo.usd : c.costo.cop), 0);
+        const promAntes = cantOtras > 0 ? pagadoOtras / cantOtras : null;
+        html += '<br>Precio promedio: <b>' + escapeHtml(pfFmtPrecio((pagadoOtras + monto) / total, mon)) + '</b>' +
+                (promAntes != null ? ' (antes ' + escapeHtml(pfFmtPrecio(promAntes, mon)) + ')' : '');
       } else {
-        const t = trm.value || 0;
-        if(!t) return fallo('No hay TRM disponible para guardar lo pagado en las dos monedas. Usa “editar” en la tarjeta de la TRM, arriba.');
-        costo = { monto, moneda:cm, usd:(cm === 'USD' ? monto : monto / t), cop:(cm === 'COP' ? monto : Math.round(monto * t)),
-                  trm:t, fecha:todayISO() };
+        html += '<br>El precio promedio aparece cuando todas tus compras tengan lo pagado.';
       }
     }
-
-    const ahora = Date.now();
-    const id = prev ? prev.id : "act_" + ahora + "_" + Math.random().toString(36).slice(2, 7);
-    const activo = Object.assign({ id, cantidad, creado:(prev && prev.creado) ? prev.creado : ahora, actualizado:ahora }, base);
-    if(costo) activo.costo = costo;
-    portafolio.activos[id] = activo;
-    pfGuardar();
-    pfCerrarModal();
-    renderPortafolio();
-    showToast(prev ? "✏️ “" + activo.nombre + "” actualizado" : "✅ “" + activo.nombre + "” agregado a tu portafolio");
-    // Si de esa moneda no hay precio (o es viejo), se consulta ya, sin esperar los 5 min
-    const pc = (activo.tipo === 'cripto') ? pfPrecios[activo.cgId] : null;
-    if(activo.tipo === 'cripto' && (!pc || Date.now() - (pc.ts || 0) > PF_AUTO_MS)) pfActualizarPrecios('nuevo');
+    res.innerHTML = html;
   }
+  async function pfGuardarCompra(){
+    if(pfGuardandoCompra) return;
+    const err = $pf('pfCompraError');
+    err.textContent = '';
+    const fallo = (msg, el)=>{ err.textContent = msg; if(el) el.focus(); };
+    const aid = pfCompra.activoId, cidEdit = pfCompra.compraId;
+    const a0 = portafolio.activos[aid];
+    if(!a0) return fallo('Este activo ya no está en tu portafolio.');
+    const cantidad = parseFloat($pf('pfCompraCantidad').value);
+    if(!(cantidad > 0)) return fallo('Escribe la cantidad comprada (mayor que cero).', $pf('pfCompraCantidad'));
+    const costoTxt = $pf('pfCompraCosto').value.trim();
+    if(costoTxt === '') return fallo('Escribe cuánto pagaste (si fue un regalo o una recompensa, pon 0).', $pf('pfCompraCosto'));
+    const monto = parseFloat(costoTxt);
+    if(isNaN(monto) || monto < 0) return fallo('Lo que pagaste no es un número válido.', $pf('pfCompraCosto'));
+    const mon = $pf('pfCompraMoneda').value === 'COP' ? 'COP' : 'USD';
+    const fecha = $pf('pfCompraFecha').value || todayISO();
+    if(!pfFechaValida(fecha) || fecha > todayISO()) return fallo('Revisa la fecha de la compra (no puede ser futura).', $pf('pfCompraFecha'));
+    const prev = (cidEdit && a0.compras) ? a0.compras[cidEdit] : null;
+    let costo;
+    if(prev && prev.costo && prev.costo.monto === monto && prev.costo.moneda === mon && prev.fecha === fecha){
+      costo = prev.costo;   // sin cambios: conserva la TRM con la que se guardó
+    } else {
+      const btn = $pf('pfCompraGuardar');
+      const txt = btn.textContent;
+      pfGuardandoCompra = true; btn.disabled = true; btn.textContent = 'Guardando…';
+      try{ costo = await pfArmarCosto(monto, mon, fecha, err); }
+      finally{ pfGuardandoCompra = false; btn.disabled = false; btn.textContent = txt; }
+      if(!costo) return;
+      if(!pfCompraModal.classList.contains('show') || pfCompra.activoId !== aid) return;   // se cerró mientras se traía la TRM
+    }
+    const a = portafolio.activos[aid];   // de nuevo: pudo cambiar mientras se traía la TRM
+    if(!a) return fallo('Este activo ya no está en tu portafolio.');
+    const ahora = Date.now();
+    const cid = cidEdit || pfNuevoId('c_');
+    a.compras = a.compras || {};
+    a.compras[cid] = { id:cid, fecha, cantidad, costo, creado:(prev && prev.creado) || ahora };
+    a.actualizado = ahora;
+    pfRecalcular(a);
+    pfGuardar(); pfCerrarCompra(); renderPortafolio();
+    const m = portafolio.moneda === 'COP' ? 'COP' : 'USD';
+    const v = pfValuar(a, m);
+    showToast((cidEdit ? "✏️ Compra actualizada" : "➕ Compra sumada") + ": " + pfFmtCant.format(a.cantidad) + " " + pfSimbolo(a) +
+              (v.prom != null ? " · promedio " + pfFmtPrecio(v.prom, m) : ""));
+  }
+  function pfBorrarCompra(aid, cid){
+    const a = portafolio.activos[aid];
+    if(!a || !a.compras || !a.compras[cid] || !pfPuedeEditar()) return;
+    if(Object.keys(a.compras).length <= 1){ showToast("Es la única compra: para quitar el activo usa ✕ arriba en su tarjeta"); return; }
+    const c = a.compras[cid];
+    if(!confirm('¿Eliminar la compra de ' + pfFmtCant.format(c.cantidad) + ' ' + pfSimbolo(a) + (c.fecha ? ' del ' + fmtFecha(c.fecha) : '') +
+                '?\n\nLa cantidad total y el precio promedio se recalculan.')) return;
+    delete a.compras[cid];
+    a.actualizado = Date.now();
+    pfRecalcular(a);
+    pfGuardar(); renderPortafolio();
+    showToast("🗑️ Compra eliminada: ahora tienes " + pfFmtCant.format(a.cantidad) + " " + pfSimbolo(a));
+  }
+  ['pfCompraCantidad','pfCompraCosto'].forEach(id=> $pf(id).addEventListener('input', pfCompraPreview));
+  ['pfCompraMoneda','pfCompraFecha'].forEach(id=> $pf(id).addEventListener('change', pfCompraPreview));
+  ['pfCompraCantidad','pfCompraCosto'].forEach(id=>
+    $pf(id).addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); pfGuardarCompra(); } }));
+  $pf('pfCompraGuardar').addEventListener('click', pfGuardarCompra);
+  $pf('pfCompraCancelar').addEventListener('click', pfCerrarCompra);
+  pfCompraModal.addEventListener('click', (e)=>{ if(e.target === pfCompraModal) pfCerrarCompra(); });
 
   pfModal.addEventListener('click', (e)=>{
     if(e.target === pfModal){ pfCerrarModal(); return; }
@@ -5629,6 +6049,8 @@
   $pf('pfIdInput').addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); pfVerificarId(); } });
   $pf('pfCosto').addEventListener('input', pfConvCosto);
   $pf('pfCostoMoneda').addEventListener('change', pfConvCosto);
+  $pf('pfFecha').addEventListener('change', pfConvCosto);
+  $pf('pfNombre').addEventListener('input', pfMostrarYaTienes);
   $pf('pfPrecio').addEventListener('input', pfConvPrecio);
   $pf('pfPrecioMoneda').addEventListener('change', pfConvPrecio);
   $pf('pfGuardarBtn').addEventListener('click', pfGuardarModal);
